@@ -203,7 +203,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .hcode{font-family:'Bebas Neue','Saira Condensed',system-ui,sans-serif;font-size:46px;letter-spacing:.08em;text-align:center;line-height:1;margin:4px 0 2px;overflow-wrap:anywhere}
 .hbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.rrace .herelink.arm{color:var(--tape);text-decoration:none;font-weight:600}
+.mcask{margin-top:6px;font-size:13px;color:var(--ink-soft)}
+.mcbtns{display:flex;gap:8px;margin-top:6px}
+.mcbtns .rbtn{padding:8px 14px;font-size:14px}
+.mpanel .mhelp{display:block;margin:4px 0 10px}
 .hubside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
 .hubdiv{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ink-soft)}
 .hubplace{font-family:'Bebas Neue','Saira Condensed',system-ui,sans-serif;font-size:30px;letter-spacing:.03em;line-height:1}
@@ -1203,7 +1206,7 @@ body.haslive .sheet:not(.compact) .sheet-in{max-height:calc(88dvh - var(--striph
 .vtop{display:none}
 body.viewer .tabbar{display:none}
 /* 5.64: a helper sees Home and their race, nothing else. */
-body.helper .tabbar, body.helper #hubSet{display:none}
+body.helper .tabbar, body.helper #hubSet, body.helper #resMeet, body.helper #resLoad{display:none}
 body.noteam .tabbar{display:none}
 body.viewer .vtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 0 auto;border-bottom:1px solid var(--rule);background:var(--field)}
 .vtop button{min-width:0;min-height:44px;padding:10px 0 8px;font-size:15px;font-weight:600;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -2291,9 +2294,9 @@ var HOW=[
   'A meet\u2019s girls and boys races each have their own clock, so two coaches can time overlapping races, one phone each.',
   'Before the gun, each phone picks its job on the event card: <b>Start clock</b> or <b>Name runners</b>, however it\u2019s timed, so a second phone can always join. With one finish button, the namer\u2019s names mark our runners, and Edit race opens on <b>All</b>, since places are unnamed until the namer gets to them.']},
  {t:'Helpers and Final', p:[
-  'A parent can help name runners on one race, from their own phone. On the event card, tap <b>Helpers</b> under the race, then <b>Get a helper code</b>, or <b>Type my own</b>: 6 to 12 letters or numbers. <b>Text it</b> sends the code and a link.',
-  'The parent opens the link, or taps <b>I have a helper code</b> when signing in, and types the code and their first name. They see that race and nothing else. Who joined shows under <b>Helpers</b>, where you can remove someone or turn the code off.',
-  'When the names are right, tap <b>Mark complete</b> under the race, then tap again. The race shows <b>Final</b>, helpers lose access and the code stops working. A coach can still fix names after. A code also stops at midnight after the event.',
+  'A parent can help name runners at a meet, from their own phone. On the event card, tap <b>Helpers</b>, then <b>Get a helper code</b>, or <b>Type my own</b>: 6 to 12 letters or numbers. <b>Text it</b> sends the code and a link. One code covers every race at the meet.',
+  'The parent opens the link, or taps <b>I have a helper code</b> when signing in, and types the code and their first name. They see that meet’s races and nothing else. Who joined shows under <b>Helpers</b>, where you can remove someone or turn the code off.',
+  'When a race’s names are right, tap <b>Mark complete</b> under it, then <b>Confirm: Final</b>. The race shows <b>Final</b> and helpers can’t change it, though a coach still can. When every race is complete the code stops working and helpers are done. A code also stops at midnight after the event.',
   'Anyone can sign in, but someone not on a team sees nothing until their head coach adds them.']},
  {t:'Mile splits', p:[
   'A coach out on the course can take splits. On the event, turn on <b>Record splits</b>, and on a race with more than one mile, pick which. On the day, open the meet on home and tap <b>Record splits</b> on the race. It runs on its own phone, beside the timer and the namer, and changes nothing they do.',
@@ -6733,6 +6736,13 @@ function meetCard(m,today){
   /* 5.36: Edit event and Share meet as two pills on one row, Edit on the
      left. Share meet only once the meet is done. The label is its own span,
      so Copied (no share sheet) leaves the icon alone. */
+  if(hcOk(m)){
+    var hp=document.createElement('button'), hn=(HELPERS||{})[m.id];   /* HELPERS is set after boot */
+    hp.type='button'; hp.className='herelink mhelp'; hp.id='mHelpers';
+    hp.textContent = hn && hn.length ? 'Helpers: '+hn.join(', ') : 'Helpers';
+    hp.addEventListener('click',function(){ openHelpers(m); });
+    p.appendChild(hp);
+  }
   var foot=document.createElement('div'); foot.className='mfoot';
   var edit=document.createElement('button');
   edit.type='button'; edit.className='morelink pill';
@@ -6791,14 +6801,7 @@ function raceRow(m,r){
       row.firstChild.appendChild(hl);
     }
   }
-  /* 5.64: helpers for this race, and Mark complete once it is done. */
-  if(hcOk(m,r)){
-    var hp=document.createElement('button'), hn=(HELPERS||{})[r.id];   /* HELPERS is set after boot */
-    hp.type='button'; hp.className='herelink';
-    hp.textContent = hn && hn.length ? 'Helpers: '+hn.join(', ') : 'Helpers';
-    hp.addEventListener('click',function(){ openHelpers(m,r); });
-    row.firstChild.appendChild(hp);
-  }
+  /* 5.64: Mark complete once the race is done. */
   if(st==='done' && mcOk(m,r)) row.firstChild.appendChild(mcLink(r));
   /* Each phone picks its job here, before the gun, so a namer never passes a
      Start button. Once the clock starts, the other phones show Name runners,
@@ -9647,9 +9650,8 @@ function helpRaces(){
   var today=todayStr(), out=[];
   (hubInfo().helping||[]).forEach(function(x){
     SEASON.meets.forEach(function(m){
-      (m.races||[]).forEach(function(r){
-        if(r.id===x.race_id && !r.completedAt && (m.date||'')>=today) out.push({m:m, r:r});
-      });
+      if(m.id!==x.event_id || (m.date||'')<today) return;
+      (m.races||[]).forEach(function(r){ if(!r.completedAt) out.push({m:m, r:r}); });
     });
   });
   return out;
@@ -9741,14 +9743,16 @@ $('helpGo').addEventListener('click',helpJoin);
 $('helpClose').addEventListener('click',function(){ $('helpSheet').classList.remove('on'); });
 $('siHelp').addEventListener('click',function(){ openHelp(''); });
 
-/* The coach's side, from the race on the event card. */
+/* The coach's side, from the event card: one code for the whole event. */
 var HC=null, HELPERS={};
-function hcOk(m,r){
-  return !VIEW && coachHere() && !r.completedAt && chipOf(m)!=='chip' && (m.date||'')>=todayStr();
+function hcOk(m){
+  return !VIEW && coachHere() && chipOf(m)!=='chip' && (m.date||'')>=todayStr() &&
+         (m.races||[]).some(function(r){ return !r.completedAt; });
 }
-function openHelpers(m,r){
+function openHelpers(m){
+  var r=m;   /* HC.r is the event: the code below compares it to tell a stale answer */
   HC={m:m, r:r, code:null, list:null, msg:'', edit:false};
-  $('hcTitle').textContent='Helpers · '+raceLabel(r);
+  $('hcTitle').textContent='Helpers · '+m.name;
   renderHC(); $('hcSheet').classList.add('on');
   loadHC();
 }
@@ -9757,8 +9761,8 @@ function loadHC(){
   var r=HC.r;
   ensureFresh().then(function(){
     return Promise.all([
-      sbFetch('/rest/v1/join_codes?select=code&race_id=eq.'+r.id,{auth:true}),
-      sbFetch('/rest/v1/race_helpers?select=user_id,helper_name&race_id=eq.'+r.id+'&order=added_at',{auth:true})
+      sbFetch('/rest/v1/join_codes?select=code&kind=eq.helper&event_id=eq.'+r.id,{auth:true}),
+      sbFetch('/rest/v1/event_helpers?select=user_id,helper_name&event_id=eq.'+r.id+'&order=added_at',{auth:true})
     ]);
   }).then(function(rs){
     if(hcGone(r)) return;
@@ -9781,14 +9785,14 @@ function hcCall(fn,body,after){
     else HC.msg = res.offline ? 'No signal, so nothing changed. Try again.'
       : /code_format/.test(m) ? 'A code is 6 to 12 letters or numbers.'
       : /code_taken/.test(m) ? 'That code is taken. Try another.'
-      : /race_closed/.test(m) ? 'This race is complete, so it can’t have helpers.'
+      : /event_closed/.test(m) ? 'Every race here is complete, or the day is over, so it can’t have helpers.'
       : 'Could not save. Try again.';
     renderHC();
   });
 }
 function hcLink(){ return location.origin+location.pathname+'?help='+HC.code; }
 function hcText(){
-  var t='Can you help name runners at '+HC.m.name+' ('+raceLabel(HC.r)+')? Open '+hcLink()+' and type your first name. Or open The Chute, tap I have a helper code, and enter '+HC.code+'.';
+  var t='Can you help name runners at '+HC.m.name+'? Open '+hcLink()+' and type your first name. Or open The Chute, tap I have a helper code, and enter '+HC.code+'.';
   if(navigator.share) navigator.share({text:t}).catch(function(){});
   else location.href='sms:?&body='+encodeURIComponent(t);
 }
@@ -9813,12 +9817,12 @@ function renderHC(){
                        : '<p class="hint">Nobody yet.</p>';
   }
   b.innerHTML=h;
-  var r=HC.r, set=function(code){ hcCall('set_helper_code',{p_race:r.id, p_code:code},function(c){ HC.code=c; }); };
+  var r=HC.r, set=function(code){ hcCall('set_helper_code',{p_event:r.id, p_code:code},function(c){ HC.code=c; }); };
   if($('hcGet')) $('hcGet').addEventListener('click',function(){ set(null); });
   if($('hcOwn')) $('hcOwn').addEventListener('click',function(){ HC.edit=true; renderHC(); try{ $('hcIn').focus(); }catch(e){} });
   if($('hcText')) $('hcText').addEventListener('click',hcText);
   if($('hcChange')) $('hcChange').addEventListener('click',function(){ HC.edit=!HC.edit; renderHC(); });
-  if($('hcOff')) $('hcOff').addEventListener('click',function(){ hcCall('helper_code_off',{p_race:r.id},function(){ HC.code=''; }); });
+  if($('hcOff')) $('hcOff').addEventListener('click',function(){ hcCall('helper_code_off',{p_event:r.id},function(){ HC.code=''; }); });
   if($('hcSave')) $('hcSave').addEventListener('click',function(){ set(String($('hcIn').value||'')); });
   if($('hcMake')) $('hcMake').addEventListener('click',function(){ set(null); });
   [].forEach.call(b.querySelectorAll('.hrow .linkbtn'),function(x){
@@ -9826,7 +9830,7 @@ function renderHC(){
       var who=HC.list[+x.getAttribute('data-i')]; if(!who) return;
       HC.msg='Removing...'; renderHC();
       ensureFresh().then(function(){
-        return sbFetch('/rest/v1/race_helpers?race_id=eq.'+r.id+'&user_id=eq.'+who.user_id,{method:'DELETE',auth:true,prefer:'return=minimal'});
+        return sbFetch('/rest/v1/event_helpers?event_id=eq.'+r.id+'&user_id=eq.'+who.user_id,{method:'DELETE',auth:true,prefer:'return=minimal'});
       }).then(function(res){
         if(hcGone(r)) return;
         HC.msg = res.ok ? '' : res.offline ? 'No signal, so nothing changed. Try again.' : 'Could not remove. Try again.';
@@ -9837,21 +9841,31 @@ function renderHC(){
 }
 $('hcDone').addEventListener('click',function(){ $('hcSheet').classList.remove('on'); HC=null; if(onScreen('home')) renderHome(); });
 
-/* Mark complete: two taps, since helpers lose access. */
+/* Mark complete: a tap, then a real Confirm button (with Cancel) for ten
+   seconds, since helpers lose access to that race. */
 function mcOk(m,r){ return !VIEW && coachHere() && !r.completedAt && !(r.pulled && !r.read) && chipOf(m)!=='chip'; }
 function mcLink(r){
-  var mc=document.createElement('button');
-  mc.type='button'; mc.className='herelink'; mc.textContent='Mark complete';
-  mc.addEventListener('click',function(){
-    if(!mc.classList.contains('arm')){
-      mc.classList.add('arm'); mc.textContent='Tap again: Final, and helpers lose access';
-      setTimeout(function(){ if(mc.classList.contains('arm') && !mc.disabled){ mc.classList.remove('arm'); mc.textContent='Mark complete'; } },4000);
-      return;
-    }
-    mc.disabled=true; mc.textContent='Marking...';
-    markComplete(r).then(function(msg){ if(msg){ mc.disabled=false; mc.classList.remove('arm'); mc.textContent=msg; } });
-  });
-  return mc;
+  var w=document.createElement('div'), tmr=null;
+  w.className='mcwrap';
+  function plain(msg){
+    clearTimeout(tmr); w.innerHTML='';
+    var a=document.createElement('button');
+    a.type='button'; a.className='herelink mclink'; a.textContent=msg || 'Mark complete';
+    a.addEventListener('click',ask); w.appendChild(a);
+  }
+  function ask(){
+    w.innerHTML='<div class="mcask"><span>Final, and helpers can’t change this race.</span>'+
+      '<div class="mcbtns"><button type="button" class="rbtn" data-k="yes">Confirm: Final</button>'+
+      '<button type="button" class="rbtn outline" data-k="no">Cancel</button></div></div>';
+    tmr=setTimeout(function(){ plain(); },10000);
+    w.querySelector('[data-k=no]').addEventListener('click',function(){ plain(); });
+    w.querySelector('[data-k=yes]').addEventListener('click',function(){
+      clearTimeout(tmr); this.disabled=true; this.textContent='Marking...';
+      markComplete(r).then(function(msg){ if(msg) plain(msg); });
+    });
+  }
+  plain();
+  return w;
 }
 function markComplete(r){
   return ensureFresh().then(function(){
@@ -9927,7 +9941,7 @@ function pullHub(){
     sbFetch('/rest/v1/teams?select=name&is_home=is.true',{auth:true}),
     me ? sbFetch('/rest/v1/profiles?select=display_name&user_id=eq.'+me,{auth:true}) : Promise.resolve(null),
     sbFetch('/rest/v1/rpc/on_a_team',{method:'POST',auth:true,body:{}}),
-    me ? sbFetch('/rest/v1/race_helpers?select=race_id,helper_name&user_id=eq.'+me,{auth:true}) : Promise.resolve(null)
+    me ? sbFetch('/rest/v1/event_helpers?select=event_id,helper_name&user_id=eq.'+me,{auth:true}) : Promise.resolve(null)
   ]).then(function(rs){
     var h=hubInfo(), was=JSON.stringify(h);
     /* 5.64: another account on this phone before: start clean. */
