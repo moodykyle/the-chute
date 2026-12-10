@@ -206,7 +206,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .mcask{margin-top:6px;font-size:13px;color:var(--ink-soft)}
 .mcbtns{display:flex;gap:8px;margin-top:6px}
 .mcbtns .rbtn{padding:8px 14px;font-size:14px}
-.mpanel .mhelp{display:block;margin:4px 0 10px}
+#hubBody .hubcard + .hubcard{margin-top:12px}
 .hubside{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
 .hubdiv{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ink-soft)}
 .hubplace{font-family:'Bebas Neue','Saira Condensed',system-ui,sans-serif;font-size:30px;letter-spacing:.03em;line-height:1}
@@ -6736,19 +6736,22 @@ function meetCard(m,today){
   /* 5.36: Edit event and Share meet as two pills on one row, Edit on the
      left. Share meet only once the meet is done. The label is its own span,
      so Copied (no share sheet) leaves the icon alone. */
-  if(hcOk(m)){
-    var hp=document.createElement('button'), hn=(HELPERS||{})[m.id];   /* HELPERS is set after boot */
-    hp.type='button'; hp.className='herelink mhelp'; hp.id='mHelpers';
-    hp.textContent = hn && hn.length ? 'Helpers: '+hn.join(', ') : 'Helpers';
-    hp.addEventListener('click',function(){ openHelpers(m); });
-    p.appendChild(hp);
-  }
   var foot=document.createElement('div'); foot.className='mfoot';
   var edit=document.createElement('button');
   edit.type='button'; edit.className='morelink pill';
   edit.innerHTML=PILL_PEN+'<span>Edit event</span>';
   edit.addEventListener('click',function(){ editMeet(m.id); });
   foot.appendChild(edit);
+  /* 5.64: Helpers, a pill beside Edit event, naming who joined. */
+  if(hcOk(m)){
+    var hp=document.createElement('button'), hn=(HELPERS||{})[m.id];   /* HELPERS is set after boot */
+    hp.type='button'; hp.className='morelink pill'; hp.id='mHelpers';
+    hp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.2c2.2.1 4 1.6 4.6 4.8"/></svg>'+
+      '<span>'+esc(hn && hn.length ? 'Helpers \u00b7 '+hn.join(', ') : 'Helpers')+'</span>';
+    hp.addEventListener('click',function(){ openHelpers(m); });
+    foot.appendChild(hp);
+    hcPeek(m);
+  }
   if(meetShareRaces(m).length){
     var sh=document.createElement('button');
     sh.type='button'; sh.className='morelink pill'; sh.id='meetShare';
@@ -9669,7 +9672,7 @@ function renderHubOther(b,mode){
   hi.textContent='Hi'+(first && first.helper_name ? ', '+first.helper_name : ''); b.appendChild(hi);
   if(!hs.length){
     b.appendChild(hubCard('','THANKS FOR HELPING','Nothing to do right now.',
-      'The race is done, or its code was turned off. A new code from the coach gets you back in.',
+      'The meet is done, or its code was turned off. A new code from the coach gets you back in.',
       'Enter a helper code', function(){ openHelp(''); }));
     return;
   }
@@ -9744,10 +9747,26 @@ $('helpClose').addEventListener('click',function(){ $('helpSheet').classList.rem
 $('siHelp').addEventListener('click',function(){ openHelp(''); });
 
 /* The coach's side, from the event card: one code for the whole event. */
-var HC=null, HELPERS={};
+var HC=null, HELPERS={}, HC_PEEK={};
 function hcOk(m){
   return !VIEW && coachHere() && chipOf(m)!=='chip' && (m.date||'')>=todayStr() &&
          (m.races||[]).some(function(r){ return !r.completedAt; });
+}
+/* Who is helping, fetched quietly while the event card is open (every 30
+   seconds at most), so the pill names them without a tap. */
+function hcPeek(m){
+  if(!HC_PEEK) return;   /* set after boot */
+  var now=Date.now();
+  if(HC_PEEK[m.id] && now-HC_PEEK[m.id]<30000) return;
+  HC_PEEK[m.id]=now;
+  ensureFresh().then(function(){
+    return sbFetch('/rest/v1/event_helpers?select=helper_name&event_id=eq.'+m.id+'&order=added_at',{auth:true});
+  }).then(function(res){
+    if(!res || !res.ok || !Array.isArray(res.data)) return;
+    var names=res.data.map(function(x){ return x.helper_name; }), was=(HELPERS[m.id]||[]).join('|');
+    HELPERS[m.id]=names;
+    if(names.join('|')!==was && onScreen('home')) renderHome();
+  });
 }
 function openHelpers(m){
   var r=m;   /* HC.r is the event: the code below compares it to tell a stale answer */
