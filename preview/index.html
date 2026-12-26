@@ -1206,7 +1206,7 @@ body.haslive .sheet:not(.compact) .sheet-in{max-height:calc(88dvh - var(--striph
 .vtop{display:none}
 body.viewer .tabbar{display:none}
 /* 5.64: a helper sees Home and their race, nothing else. */
-body.helper .tabbar, body.helper #hubSet, body.helper #resMeet, body.helper #resLoad{display:none}
+body.helper .tabbar, body.helper #hubSet, body.helper #resMeet, body.helper #resLoad, body.helper #reconActions{display:none}
 body.noteam .tabbar{display:none}
 body.viewer .vtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 0 auto;border-bottom:1px solid var(--rule);background:var(--field)}
 .vtop button{min-width:0;min-height:44px;padding:10px 0 8px;font-size:15px;font-weight:600;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -7349,7 +7349,8 @@ function openSheet(i){
       askOpen({
         title:'Add a runner',
         msg:'Not on the '+(ttRace()?(g==='M'?'boys':'girls'):S.division.toLowerCase())+' roster. '+
-            (testEv ? 'This is a test event, so they stay on this phone only.'
+            (helperNow() ? 'Their name goes on this finish. A coach can add them to the team roster.'
+              : testEv ? 'This is a test event, so they stay on this phone only.'
                     : 'They join the team roster on every phone once this one has signal.'),
         ok:'Add and name place '+(place+1),
         fields:[{label:'Name, and a grade if you know it', value:'', placeholder:'Sarah Miller, 7'}],
@@ -7358,7 +7359,7 @@ function openSheet(i){
           var gm=t.match(/[,\s]+([5-8])(?:st|nd|rd|th)?\s*$/i);
           if(gm){ gr=parseInt(gm[1],10); t=t.slice(0,gm.index).trim(); }
           if(!t) return 'Type a name.';
-          var id=addExtra(t,g,gr,testEv?'T':'U');
+          var id=addExtra(t,g,gr,(testEv||helperNow())?'T':'U');   /* 5.64: a helper names; the roster is the coaches' */
           if(id==null) return 'Could not save that name.';
           sheetPlace=place;
           assign(id,true);
