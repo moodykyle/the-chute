@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="The Chute">
-<meta name="theme-color" content="#0E1F35">
+<meta name="theme-color" content="#050C1C">
 <meta name="color-scheme" content="dark only">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -16,13 +16,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&family=Bebas+Neue&family=Jura:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
 (function(){
   var base=location.href.replace(/[^/]*$/,'');
   var manifest={name:'The Chute',short_name:'The Chute',description:'Cross country race timing',
     start_url:base,display:'standalone',orientation:'portrait',
-    background_color:'#0C2340',theme_color:'#0C2340',
+    background_color:'#050C1C',theme_color:'#050C1C',
     icons:[{src:base+'icon-192.png',sizes:'192x192',type:'image/png'},
            {src:base+'icon-512.png',sizes:'512x512',type:'image/png'}]};
   var l=document.createElement('link');
@@ -33,16 +33,18 @@
 </script>
 <style>
 :root{
-  --field:#0E1F35;
-  --chalk:#182B44;
-  --ink:#EAF0F6;
-  --ink-soft:#90A4BB;
-  --rule:#263A54;
-  --tape:#F2664E;
-  --red:#C8102E;
+  --field:#050C1C;
+  --chalk:rgba(54,118,204,.13);
+  --solid:#0C1C38;
+  --ink:#EAF5FF;
+  --ink-soft:#88A3C6;
+  --rule:rgba(128,198,255,.19);
+  --tape:#72E4FF;
+  --warn:#F2664E;
+  --red:#9C1230;
   --danger:#F0545A;
-  --home-wash:#1C3450;
-  --navy:#0C2340;
+  --home-wash:#0D2342;
+  --navy:#0A1830;
   --test:#F2C94C;
   --test-ink:#1A1400;
   color-scheme:dark;
@@ -82,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 @media (display-mode: standalone){ html,body{height:100lvh;overflow:hidden} }
 
 #splash{
-  position:fixed;inset:0;z-index:9999;background:#0C2340;
+  position:fixed;inset:0;z-index:9999;background:#050C1C;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
   transition:opacity .46s ease;
 }
@@ -145,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .bar.nav .navmid{justify-self:center;text-align:center;min-width:0;max-width:56vw;overflow:hidden}
 .navmid .nt{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .navmid .ns{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rwhen .upd.late{color:var(--tape);font-weight:600}
+.rwhen .upd.late{color:var(--warn);font-weight:600}
 /* A back button whose destination is home shows the house, like every other
    way home in the app. */
 .linkbtn.back .bc{display:flex}
@@ -518,7 +520,7 @@ select{min-height:47px}
 .msline.mshead{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;padding-bottom:5px;border-bottom:1px solid var(--rule);margin-bottom:3px}
 .msline span:last-child{text-align:right}
 .msnm{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msflags{margin:12px 16px 0;padding:10px 12px;border:1px solid var(--tape);border-radius:8px;font-size:13px;line-height:1.5;color:var(--ink)}
+.msflags{margin:12px 16px 0;padding:10px 12px;border:1px solid var(--warn);border-radius:8px;font-size:13px;line-height:1.5;color:var(--ink)}
 .msflags div+div{margin-top:4px}
 .msform{padding:14px 16px 0;border-bottom:1px solid var(--rule);background:var(--chalk)}
 .msmsg{padding:0 16px}
@@ -529,7 +531,7 @@ select{min-height:47px}
 .ckrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .ckrow span:first-child{color:var(--ink-soft)}
 .ckverdict{padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.45;margin-bottom:10px;border:1px solid var(--rule)}
-.ckverdict.warn{border-color:var(--tape)}
+.ckverdict.warn{border-color:var(--warn)}
 .ckjumps{font-size:14px;line-height:1.5;margin-bottom:10px}
 .msentry{display:flex;align-items:center;gap:10px;padding:8px 16px 10px 60px;border-bottom:1px solid var(--rule)}
 .msentry .mspl{flex:1;min-width:0;margin:0}
@@ -538,8 +540,8 @@ select{min-height:47px}
 .msprev .msn{flex:1;min-width:0}
 .msprev.ours{opacity:.55}
 .msnote{flex:0 0 auto;font-size:12px;color:var(--ink-soft)}
-.msprev .warn,.hint .warn{color:var(--tape)}
-.msmsg .warn{color:var(--tape)} .msmsg .good{color:var(--tape)}
+.msprev .warn,.hint .warn{color:var(--warn)}
+.msmsg .warn{color:var(--warn)} .msmsg .good{color:var(--tape)}
 /* 5.18: the official-results read-back */
 .olpaste textarea{min-height:180px;font-size:13px}
 .olrow{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--rule)}
@@ -599,7 +601,7 @@ select{min-height:47px}
 #impText{min-height:118px;line-height:1.5}
 .report{font-size:14px;line-height:1.55;color:var(--ink-soft);margin-top:4px}
 .report b{color:var(--ink);font-weight:600}
-.report .warn{color:var(--tape)}
+.report .warn{color:var(--warn)}
 .report .good{color:var(--tape)}
 input.code{
   font-family:'Saira Condensed','Saira Condensed Fallback',system-ui,sans-serif;
@@ -748,7 +750,7 @@ input.code{
 .livestrip .ltime{font-size:19px;color:var(--home)}
 .livestrip .lmeta{font-size:12px;color:var(--tape);margin-top:2px}
 /* A clock nobody stopped should not look like a race in progress. */
-.livestrip.stale{border-top-color:var(--tape);background:var(--chalk)}
+.livestrip.stale{border-top-color:var(--warn);background:var(--chalk)}
 .livestrip.stale .ltime{color:var(--ink-soft)}
 .livestrip.test{border-top:4px solid var(--test)}
 /* 4.43: the leaders are close and this phone is the clock. */
@@ -835,12 +837,12 @@ button.rrow.dnf{cursor:pointer}
 /* The unnamed places are the work left to do, so they carry the accent and
    the named ones go quiet. Scoped to .rrow: during timing every home finisher
    is pending by definition and colouring them all would be noise. */
-.rrow .who.pending{color:var(--tape)}
-.rrow.todo{box-shadow:inset 3px 0 0 var(--tape)}
+.rrow .who.pending{color:var(--warn)}
+.rrow.todo{box-shadow:inset 3px 0 0 var(--warn)}
 /* a place that just arrived from the timer's phone */
-.rrow.arrive{box-shadow:inset 3px 0 0 var(--tape),inset 0 0 0 1px var(--tape)}
+.rrow.arrive{box-shadow:inset 3px 0 0 var(--warn),inset 0 0 0 1px var(--warn)}
 .bar .count .upd{display:block;font-size:11px;line-height:1.2;text-align:center}
-.bar .count .upd.late{color:var(--tape);font-weight:600}
+.bar .count .upd.late{color:var(--warn);font-weight:600}
 .note .notebtn{display:block;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600}
 
 .score{padding:22px 16px;border-bottom:1px solid var(--rule)}
@@ -948,7 +950,7 @@ body.haslive .sheet:not(.compact) .sheet-in{max-height:calc(88dvh - var(--striph
 .opt.dist{font-size:20px;font-weight:700;padding:18px 16px;min-height:62px}
 .opt.dist.cur{box-shadow:inset 4px 0 0 var(--red)}
 .dtag{font-size:12px;font-weight:600;font-style:normal;color:var(--ink-soft);margin-left:6px}
-.dtag.miss{color:var(--tape)}
+.dtag.miss{color:var(--warn)}
 /* A distance's own section on time trial results, in the home headers' face. */
 .hsect.rsect{padding:22px 16px 8px;font-size:22px;border-bottom:1px solid var(--rule)}
 .hsect.rsect:first-child{padding-top:22px}
@@ -1103,12 +1105,12 @@ body.haslive .sheet:not(.compact) .sheet-in{max-height:calc(88dvh - var(--striph
 #banquet .bar.nav .navmid,#certset .bar.nav .navmid{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rnGrade:empty{display:none}
 /* 5.42: coral, the only colour in the header, so the eye finds it. */
-.rncertbtn{padding:8px 12px;color:var(--tape);border-color:var(--tape);background:rgba(242,102,78,.12)}
+.rncertbtn{padding:8px 12px;color:var(--tape);border-color:var(--tape);background:rgba(114,228,255,.12)}
 .rncertbtn svg{width:22px;height:22px;display:block}
 /* 5.45: on the banquet link the ribbon pulses twice as a runner page opens,
    so a parent sees it; a phone set to reduce motion gets one fading ring. */
-@keyframes rnPulse{0%{box-shadow:0 0 0 0 rgba(242,102,78,.8)}70%{box-shadow:0 0 0 12px rgba(242,102,78,0)}100%{box-shadow:0 0 0 0 rgba(242,102,78,0)}}
-@keyframes rnGlow{0%{box-shadow:0 0 0 4px rgba(242,102,78,.7)}100%{box-shadow:0 0 0 4px rgba(242,102,78,0)}}
+@keyframes rnPulse{0%{box-shadow:0 0 0 0 rgba(114,228,255,.8)}70%{box-shadow:0 0 0 12px rgba(114,228,255,0)}100%{box-shadow:0 0 0 0 rgba(114,228,255,0)}}
+@keyframes rnGlow{0%{box-shadow:0 0 0 4px rgba(114,228,255,.7)}100%{box-shadow:0 0 0 4px rgba(114,228,255,0)}}
 /* 5.46: a second's wait first, so the eye has settled on the page. */
 .rncertbtn.pulse{animation:rnPulse .75s ease-out 1s 2}
 @media (prefers-reduced-motion:reduce){.rncertbtn.pulse{animation:rnGlow 1.4s ease-out 1s 1}}
@@ -1286,6 +1288,69 @@ body.viewer .msedit,body.viewer #msBody>.pad,body.viewer #runRoster,body.viewer 
 .usbody .btnrow{margin-top:14px}
 .bqv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .bqv .num{color:var(--ink-soft)}
+
+/* 5.65: the new look. Colour, type and edges only; nothing moves or changes
+   what it does. Red does something. Blue shows which one you are looking at.
+   Orange is still a warning. */
+/* Digits from Jura (SIL OFL 1.1), made equal in width so a running clock and a
+   column of times hold still. Used nowhere else. */
+@font-face{font-family:'ChuteDigits';font-weight:600;unicode-range:U+30-39;src:url(data:font/woff2;base64,d09GMgABAAAAAATwAAsAAAAAB8gAAASjAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANBEIColIiEIBNgIkAxoLGAAEIAWBVgcgG2cGEVWcJIIfh7Fj+t3IJMEvsa5165a7Hjf7fUlqSX/DmSpU8moCtJ7UnRuaYDMTzsQDdx5OBfniTgNIthZvAFGrnP9zOb1BRTcoHYssxBvr313TfmODzG1Z2EuwQAZN3CB5poFZ2LK6fOKSv10BFBVLGCAEIKQndRYANp/rENdgOjEOznAEd8UmJ8fCLVNhXpj8fwII34EemLrI7dTP/UOBBAACgHh6AgmIpWAoSZEI5wWDgpiaDr4URMSAVBYLWQwhe/drANBRACJBIYVRbnkSEEcCEPzRhKZnZPdJc/pPG6EZ3JuNGqFhZT8ipUAm4/QBIXrpLMYZCCBS8vtp2u/1AiH6fDkyQhLDOAFEmpVRxIKMo3fG30gXbjJOCBd7RMlICgQC+mcCSfadsjdj5zVavjGEiDvhM7wbeJ/drBPEOtmftdsdM30+E9VNjqKHmPOyZIYvzFfR3WRkSm4fbHJeB5HWyEiaYjqhME5oF1nPCr+ccfTi6NGPECkx3Zwg0lHELPmsq5P9KESC6zN3XaPlLH/8BQDdSJZHRV0j+lhZH6gUnj+lqnMM66xOfFmmQqto2Y8k/apWwDTK3oqPyXR2J9LRpqIEk6FFWc+qQgknzZHMErTqDhs+8no/evKx99WHqP2j168+fvQS4G1729a315hnzzLXPKrBe82zatqrkXnmbHPtk/UHzN5wguMmx3ITY2InczHwL8bDv3j7eUloW3Am+nfmnMV4Pwbmt3jclXCxS9xZlDSpcuHa7LjCGFO2sdNfkr+ATkobOXKUfmS3VaflA37XmTOuxtrtl1sqFhTM3iLwXW8UHsUcBhpOuddpto3Uj9KFxkUaSrUNnzp43mrlBcdBsxr8YfKihnLftMpExGodOo1zv/o/32iJTxgft3/FbUW5A5swBt1SRwlDPp3+ghxpHMrhZsyNeGvsCH3eD0OTMOjCMG7u9ZptIwyjdKGxkYbS6IYXDr7YJtsF3r5xn3aiePMBdWvZt5hjOcxxdxOKx+3aqLpdqqy63SpM4HEptzNcZ88of3ZGZlfp9KO0EbF0Ut6C0j9NxuxONy7f/UJ1uVWH6nKpz9e/sPPFVoddEGwvHLxgla08D+HxRALaNDig3V2/In1+MK1+wpqQAglzGD/h8MqZbzYeydFqpxiLZoq9FWQhEmBRF4/oP1YVxfOpx6WoX57OtOXeuHT2lKIqZ05dujt2o8lobJWy8ks/hfTPGMzjVoPRBHc0dp632fgi+6cOvujnDO+AKZ/lUZTbGcqZs5W4NauiS0eyifkLSQPFkW7e41YYQbCRxZR9ycYXDa73hgwY0fcTfUQBu/C3cDLsBQDAW/GXTgMAfJH1bgGsAaC2hMwBgFAgnJXRlggZY0SsXQEIbmmC/BJX70etoMBa4/7TcBY+hcNw1sXNwBzkzADq4GLGI4eoCADYDAD5EPS2maZe1apTr0OjCmXKNRtquqmmmWeoDAVZgliLIRRhSPlinUqlJbjgMi0EylXYqAm2xobCZvUgzjflkS5TYbi7BW8yQZ0aUyg0YahThbYoVaouUpksPY7WDZqxpSuPrIg0Nb0RBHea7gYAAA==) format('woff2')}
+@font-face{font-family:'ChuteDigits';font-weight:700;unicode-range:U+30-39;src:url(data:font/woff2;base64,d09GMgABAAAAAATMAAsAAAAAB8gAAASAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANBEIColIiEIBNgIkAxoLGAAEIAWBVgcgG2cGKB4Hdiz4CgcZ1Uqw5sOz7f1zAV/AohMXEdpX3XvwIhu2/YJVBrou9VdU0CbA0/Hx904bC8fmsYgiDfD95jUmXWNTNrdlYRxoYAW2J0JCgXAP3cxgFss4XQEcl84YMAGmVtwJAOsOwpggMv0BxgQbzc4+G1cxDGMjtf8sQNRmcldQwW7ifmruBhYAA7TKVmBBBBy60Tk6wbH//z/QhkX+f8YEqYEwXE0Rl9DQ28xpBpADAGMBiMGBmLYTYFoae59mrRq1GDy6w/Cezbq0adqkZ7MCLUxY9XWPoIfAKEHeK+ivv47nh8M8Hw4GGfuEQpJGiCoIOqDwzTUSPZ4euDnguTvjSiePUlo28auvA9jnAFGla7Ug3WLwWqArSjZaKBUM0mBb31SH0lQLe7ed6AmFBKxKZht2A0PBLkhDRijXX17jq+xSo/uh8M00ok6uOf5A0FGp19Ln6IG7o/rE1yI016HwTZiD0kjkIsSkosWerQavecPWRwBOj1efhZmnhJpqvtch4HsyUzHHhaZ6bOTqqgkzj9fCRPUtVv/5xVowGxI8em48VUlaWFAj5uJkB8VgMUZNHk8AttjuXkA+feutTx9//tabnzCVn735xucPP33zrc8q9lfmVJnFquyHOWJVlZhTmUWqhpmrcx9nf/4P87LNDodocwyz2ESHBa0pjXr/7UevVB7yXBYiN06aQ/dQdPzGS1+mxuKFa2N/yZ+0RpqbMLOCusrC8THDhekZVf0HGONaLTmt7Q0bZ88alWU7rlTnTbQPXialVjWV1lBK0e14YFXLDWP9A6xR7sbWpLHZn6iy3FAvx6mbKKX0s8liYZJZ5nW+4LQYxrZcckbbff0nLmZYZgyatrfutt9/F/spRa8RU4f2Znu8aU7k+h/vRenLlPbr2ne6Y1Vib5mi1x6KaXbpTv747KcLxjdoapysrFkzteczEj1yZst5n1DaIohZATGt56o1t69cua1dH4QZB/y3vca5s5f/2KO1WBJrDLAITmH6guEJf5S7adk+a9yKp+LFL9+5Erj9ZL8NxsvkfVhcvdYgy+juYXzMxu5vzNxSWOkcE3AUDFpmkipdHvaY0uWjPig9Ls2cOtgXb65te4LUMz5Mvn51f9x7iTo/8eJxnx6NXZR88eK5U5evG2dPXbxmXlzudhXV22Kkj4nXI3ZMnFXkclXgxj/l3FGRJfUTVZaUBllWMXym5a7ff9t7+ew544/dWhWSLsdhalqMGP9HhUt894qfF6eI4+WGMUWW/q3Pmjr25D+foSc0nfBrFBv5FADenH/2GAB87n0nAWsB7obJCSACjKrlZwuYFojQ1hJ8AEQY9ovmshOkCLewCWthIIAfIQACQMBosAYHA7IY0LQTLhrAOgBRE7TBOia3z3QFClUpliVDplLdIGIYhmPsABSnp+E8ZWKQVIPjhQWyWa4UBZyqrIFMBhYrQV39DGGpwg3HYSiJZMgSyy+TbAhSxCGPhQVKGihgYJl0AgW1J9tVpD+mK0Fp7ZoRHD3LU5LyVPh/CxEAAA==) format('woff2')}
+html,body{background:#050C1C}
+.app{background:radial-gradient(620px 560px at 50% 22%,rgba(38,104,196,.30),transparent 72%),#050C1C}
+
+.hubteam,.hubhi,.hubbig,.hcode,.hubplace,.wordmark,.hsect,.vtitle{font-family:'Jura','Saira',system-ui,sans-serif;font-weight:600;letter-spacing:.02em}
+.hubteam,.wordmark{letter-spacing:.06em}
+.hubhi{font-weight:600;font-size:34px}
+.hubbig{font-size:29px;line-height:1.12}
+/* Jura runs wider than Bebas, so its big sizes come down to fit */
+.hubplace{font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.hcode{font-size:36px}
+.vtitle{font-size:32px;line-height:1.05}
+.hsect{color:var(--ink);font-size:21px}
+.hsect::before{width:14px;height:1px;border-radius:0;background:var(--tape);box-shadow:0 0 8px var(--tape)}
+.clock{font-family:'ChuteDigits','Jura','Saira Condensed',system-ui,sans-serif;font-weight:600;color:var(--ink);letter-spacing:0;text-shadow:0 0 28px rgba(114,228,255,.55)}
+.clock .ms{color:var(--tape)}
+.row .tm,.rrow .tm{font-family:'ChuteDigits','Jura','Saira Condensed',system-ui,sans-serif;font-weight:700}
+.row .pl,.rrow .pl,.mdd{font-family:'Jura','Saira Condensed',system-ui,sans-serif;font-weight:700}
+
+.hubcard{border:1px solid var(--rule);border-radius:12px}
+.hubcard.today{background:linear-gradient(165deg,rgba(156,18,48,.38),rgba(156,18,48,.08) 70%);border-color:rgba(214,58,86,.6)}
+.mcard.open{border:1px solid var(--rule);border-radius:12px;background:rgba(40,96,176,.14)}
+.mday{background:transparent;border:1px solid var(--rule)}
+.mcard.open .mday{background:transparent}
+.mday.today,.mcard.open .mday.today{background:var(--red);border-color:var(--red)}
+.sspan{background:var(--solid)}
+.ssic{background:#12305A}
+.tabbar{background:#050D1F}
+.tabbar button[aria-current=page]{text-shadow:0 0 12px rgba(114,228,255,.6)}
+
+/* red: the things you press to make something happen */
+.rbtn{box-shadow:inset 0 0 0 1px rgba(255,92,118,.45)}
+.rbtn.ghost,.rbtn.outline{box-shadow:none}
+.rbtn.outline{border-color:rgba(214,58,86,.55)}
+.tap{border:1px solid rgba(128,198,255,.4)}
+.tap-home{box-shadow:inset 0 0 0 1.5px rgba(255,92,118,.65)}
+.deck.solo.team .tap-home{box-shadow:none}
+.tabbar .pc{box-shadow:0 0 0 5px var(--field),inset 0 0 0 1px rgba(255,92,118,.5)}
+.tabbar .tabplus:active .pc{background:#C01A3E}
+
+/* blue: the one that is picked */
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:rgba(114,228,255,.15);border-color:var(--tape);color:var(--ink)}
+.hcard[aria-pressed="true"],.mform.wz #mmodeSeg > button[aria-pressed="true"],.mform.wz #mtimeSeg button[aria-pressed="true"]{border-color:var(--tape);background:rgba(114,228,255,.13)}
+.hcard[aria-pressed="true"] .rd{border-color:var(--tape);background:radial-gradient(circle,var(--tape) 0 5px,transparent 6px)}
+.sw:checked{background:#1C7FA8;border-color:var(--tape)}
+.opt.dist.cur{box-shadow:inset 4px 0 0 var(--tape)}
+
+/* things that float over the page are solid, so nothing shows through */
+.rmenu,.livestrip,.livestrip.stale{background:var(--solid)}
+.livestrip{box-shadow:0 -1px 0 var(--rule)}
+.livestrip.due{background:var(--tape);box-shadow:0 -6px 30px rgba(114,228,255,.45)}
+.livestrip.due,.livestrip.due .lname,.livestrip.due .ltime,.livestrip.due .lmeta,.livestrip.due .ltest{color:#04101F}
+@media (max-width:374px){
+  .hubbig{font-size:25px}
+  .row .tm,.rrow .tm{font-family:'Saira Condensed','Saira Condensed Fallback',system-ui,sans-serif}
+}
 </style>
 </head>
 <body>
@@ -1938,7 +2003,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.64';
+var BUILD='v5.65';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2300,7 +2365,7 @@ var HOW=[
   'Anyone can sign in, but someone not on a team sees nothing until their head coach adds them.']},
  {t:'Mile splits', p:[
   'A coach out on the course can take splits. On the event, turn on <b>Record splits</b>, and on a race with more than one mile, pick which. On the day, open the meet on home and tap <b>Record splits</b> on the race. It runs on its own phone, beside the timer and the namer, and changes nothing they do.',
-  'The timer can take splits too, when the split point is beside the finish. <b>Splits</b> on the clock screen opens them, and the strip at the bottom goes back to the clock in one tap. It turns coral when the leaders are due. The winner is expected about a minute ahead of our fastest runner\u2019s best at the distance, and the warning comes a minute before that, so there\u2019s time to get back to the line. On a chip-timed event nobody is at the line, so there\u2019s no warning.',
+  'The timer can take splits too, when the split point is beside the finish. <b>Splits</b> on the clock screen opens them, and the strip at the bottom goes back to the clock in one tap. It turns bright blue when the leaders are due. The winner is expected about a minute ahead of our fastest runner\u2019s best at the distance, and the warning comes a minute before that, so there\u2019s time to get back to the line. On a chip-timed event nobody is at the line, so there\u2019s no warning.',
   'Our runners are listed in the order they\u2019re likely to come by. Tap each one as they pass. The row stays where it is and shows the split, so nothing on the list ever moves on its own and the next runner is still under your thumb. When the split rows pile up, tap <b>Tidy</b> in a gap: everyone split so far moves to <b>Split</b> at the bottom and the ones still to come are back at the top. Tapped the wrong one? Tap it twice to take it back.',
   'A missed split is just missing. Splits show on Results beside the runner and in Share CSV, once that runner has a name at the finish.']},
  {t:'Meets and scoring', p:[
@@ -7242,7 +7307,7 @@ function renderRecon(){
   if(remote && !Object.keys(aidMap()).length){
     var w=document.createElement('div');
     w.className='note';
-    w.innerHTML='<b style="color:var(--tape)">Load the roster before naming.</b> This phone has not loaded the roster, so there are no names to pick from and nothing it names can reach the timer.';
+    w.innerHTML='<b style="color:var(--warn)">Load the roster before naming.</b> This phone has not loaded the roster, so there are no names to pick from and nothing it names can reach the timer.';
     var lb=document.createElement('button');
     lb.className='notebtn'; lb.textContent='Load roster';
     lb.addEventListener('click',function(){ show('rosterEdit'); });
