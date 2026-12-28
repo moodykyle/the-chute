@@ -2055,7 +2055,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.68';
+var BUILD='v5.69';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2479,7 +2479,7 @@ var HOW=[
   'On the coach\u2019s side, <b>Add photos</b> takes them from the phone, up to 100. Each photo has a caption, arrows to move it, and Remove. Tap a photo to frame it: <b>Fill the frame</b> and drag to choose what stays in view, or <b>Show the whole photo</b> over a soft blurred copy.',
   'It works only while <b>Link on</b> is switched on. <b>Share QR code</b> sends the code as a picture for a poster or an email. <b>New link</b> replaces the address, and the old one stops opening, including the QR on anything already printed.',
   'Every runner\u2019s page has a <b>Season certificate</b>: one page with the runner\u2019s name, the <b>Certificate message</b>, their fastest mile, best 2 miles and how much they improved, and the season\u2019s races. Tapping the picture shows it full screen, to zoom in. <b>Share</b> sends it as a picture, to email, print or keep. <b>Settings &gt; End of season &gt; Runner certificate</b> says where it shows, for the whole team: <b>In the app</b> for coaches, <b>On the banquet page</b> for parents.',
-  '<b>Settings &gt; About</b> shows <b>Usage</b> for every coach: how often the app is opened and by how many coaches, and how often the banquet page is opened and on how many phones, and how often certificates are opened and shared and replays are watched. A phone is counted by a random code its browser keeps, nothing else; <b>Forget phone codes</b> deletes the codes and keeps the counts.']},
+  '<b>Settings &gt; About</b> shows <b>Usage</b> for every coach: how often the app is opened and by how many coaches, and how often the banquet page is opened and on how many phones, and how often certificates are opened and shared and replays are watched. A phone is counted by a random code its browser keeps, nothing else; <b>Forget phone codes</b> deletes the codes and keeps the counts. <b>Reset counts</b>, for the head coach, starts the app\u2019s or the banquet page\u2019s counts over. The old counts are hidden, not deleted.']},
  {t:'Troubleshooting', p:[
   '<b>The build on About doesn\u2019t match what was deployed.</b> Tap <b>Check for updates</b> on About, then <b>Update</b>. If it still comes up old after closing and reopening the app, delete the home screen icon and add it again.',
   '<b>A naming phone says No update for 30s.</b> It has lost touch with the database. The timer isn\u2019t affected, and names catch up once the signal comes back.',
@@ -6528,7 +6528,7 @@ function renderAbout(){
    tapped: the app (opens and coaches) and the banquet page (opens and
    phones). Numbers only: no account and no phone code reaches a screen.
    VISITS moved here from the Banquet page. */
-var US_APP=null, US_BQ=null, US_OPEN={app:false, bq:false};
+var US_APP=null, US_BQ=null, US_SINCE=null, US_OPEN={app:false, bq:false};
 var US_APP_SCREENS=[['home','Home'],['events','Calendar'],['results','Results'],['replay','Replays'],['runners','Runners'],['runner','Runner pages'],['season','Season'],
   ['settings','Settings'],['event','Event setup'],['clock','Clock'],['naming','Naming'],['splits','Splits'],['meetscores','Meet scores'],
   /* 5.43: the season certificate, opened and shared (0032) */
@@ -6539,11 +6539,12 @@ function usErr(res){
   if(res.status===404) return 'The database needs an update before usage shows here.';
   return authMessage(res);
 }
-function renderUsage(){
+/* 5.69: keep re-reads after a reset without shutting the rows. */
+function renderUsage(keep){
   var u=$('aboutUsage'); if(!u) return;
-  US_OPEN={app:false, bq:false}; US_APP=null; US_BQ=null;
+  if(!keep){ US_OPEN={app:false, bq:false}; US_APP=null; US_BQ=null; US_SINCE=null; }
   if(!signedIn()){ u.innerHTML='<p class="hsect">USAGE</p><div class="hint">Sign in to see how the app and the banquet page are used.</div>'; return; }
-  u.innerHTML='<p class="hsect">USAGE</p><div class="hint">Reading the database…</div>';
+  if(!keep) u.innerHTML='<p class="hsect">USAGE</p><div class="hint">Reading the database…</div>';
   var yr=seasonYear();
   Promise.all([
     bqCall('/rest/v1/rpc/app_usage',{method:'POST', body:{}}),
@@ -6551,8 +6552,14 @@ function renderUsage(){
       var pg=r.ok && Array.isArray(r.data) ? r.data[0] : null;
       if(!pg) return {ok:false, none:r.ok, offline:r.offline, status:r.status, data:r.data};
       return bqCall('/rest/v1/rpc/viewer_usage',{method:'POST', body:{p_page:pg.id}}).then(function(x){ x.page=pg.id; return x; });
-    })
-  ]).then(function(rs){ US_APP=rs[0]; US_BQ=rs[1]; drawUsage(); });
+    }),
+    bqCall('/rest/v1/rpc/usage_since',{method:'POST', body:{}})
+  ]).then(function(rs){
+    US_APP=rs[0]; US_BQ=rs[1];
+    /* no answer, or a database without 0052: no Reset counts at all */
+    US_SINCE=rs[2] && rs[2].ok && rs[2].data && rs[2].data.banquet ? rs[2].data : null;
+    drawUsage();
+  });
 }
 function usHead(key,label,count){
   return '<button type="button" class="usrow" id="usHead-'+key+'" aria-expanded="'+(US_OPEN[key] ? 'true' : 'false')+'" aria-controls="usBody-'+key+'">'+
@@ -6564,6 +6571,18 @@ function usTiles(a,ak,b,bk){
     '<div class="stile"><span class="sv num">'+b+'</span><span class="sk">'+bk+'</span></div></div>';
 }
 function usRow(k,v){ return '<div class="bqv"><span>'+esc(k)+'</span><span class="num">'+esc(v)+'</span></div>'; }
+/* 5.69: RESET COUNTS (0052), one per section, the head coach's alone. The
+   old counts are moved aside in the database, not deleted. */
+function usReset(key){
+  var r=key==='app' ? US_APP : US_BQ, d=r && r.ok ? r.data : null;
+  if(!US_SINCE || !d) return '';
+  var day=key==='app' ? US_SINCE.app : US_SINCE.banquet[r.page];
+  var h=day ? '<div class="hint">Counting since '+esc(fmtDate(day))+'. Earlier counts are hidden, not deleted.</div>' : '';
+  if(!IS_HEAD) return h;
+  var any=d.opens || (d.screens||[]).some(function(s){ return s.views>0; });
+  if(any) h+='<div class="btnrow"><button type="button" id="usReset-'+key+'">Reset counts</button></div>';
+  return h+'<div class="hint" id="usResetNote-'+key+'"></div>';
+}
 function usApp(){
   var r=US_APP, d=r && r.ok ? r.data : null;
   if(!d) return usHead('app','App',null)+'<div class="usbody" id="usBody-app"'+(US_OPEN.app ? '' : ' hidden')+'><div class="hint">'+esc(usErr(r||{}))+'</div></div>';
@@ -6579,6 +6598,7 @@ function usApp(){
       return usRow(s[1], usPl(x.views,'view','views')+' · '+usPl(x.coaches,'coach','coaches')); }).join('')+'</div>';
     h+='<div class="hint">An open is the app starting, or coming back after half an hour away. Coaches are sign-in accounts, never named here. Nothing is counted without signal.</div>';
   }
+  h+=usReset('app');
   return usHead('app','App',d.opens||0)+'<div class="usbody" id="usBody-app"'+(US_OPEN.app ? '' : ' hidden')+'>'+h+'</div>';
 }
 function usBq(){
@@ -6604,7 +6624,7 @@ function usBq(){
   if(d.codes) h+='<div class="hint">'+usPl(d.codes,'phone code','phone codes')+' in the database. Forgetting them keeps every count; a phone that visits again counts as new.</div>'+
     '<div class="btnrow"><button type="button" id="usForget">Forget phone codes</button></div>';
   else if(d.phones) h+='<div class="hint">No phone codes held. The counts above are kept.</div>';
-  h+='<div class="hint" id="usNote"></div>';
+  h+='<div class="hint" id="usNote"></div>'+usReset('bq');
   return usHead('bq','Banquet page',d.opens||0)+'<div class="usbody" id="usBody-bq"'+(US_OPEN.bq ? '' : ' hidden')+'>'+h+'</div>';
 }
 function drawUsage(){
@@ -6613,6 +6633,15 @@ function drawUsage(){
   ['app','bq'].forEach(function(k){
     $('usHead-'+k).addEventListener('click',function(){
       US_OPEN[k]=!US_OPEN[k]; this.setAttribute('aria-expanded',US_OPEN[k] ? 'true' : 'false'); $('usBody-'+k).hidden=!US_OPEN[k];
+    });
+  });
+  ['app','bq'].forEach(function(k){
+    var b=$('usReset-'+k);
+    if(b) armTwoTapOn(b,'Start over?',function(){
+      bqCall('/rest/v1/rpc/usage_reset',{method:'POST', body:{p_section:k==='app' ? 'app' : 'banquet', p_page:k==='app' ? null : US_BQ.page}}).then(function(res){
+        if(!res.ok){ var n=$('usResetNote-'+k); if(n){ n.textContent='Not reset. '+usErr(res); n.style.color='var(--danger)'; } return; }
+        renderUsage(true);
+      });
     });
   });
   var f=$('usForget');
