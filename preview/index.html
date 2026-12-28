@@ -2055,7 +2055,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.67';
+var BUILD='v5.68';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2479,7 +2479,7 @@ var HOW=[
   'On the coach\u2019s side, <b>Add photos</b> takes them from the phone, up to 100. Each photo has a caption, arrows to move it, and Remove. Tap a photo to frame it: <b>Fill the frame</b> and drag to choose what stays in view, or <b>Show the whole photo</b> over a soft blurred copy.',
   'It works only while <b>Link on</b> is switched on. <b>Share QR code</b> sends the code as a picture for a poster or an email. <b>New link</b> replaces the address, and the old one stops opening, including the QR on anything already printed.',
   'Every runner\u2019s page has a <b>Season certificate</b>: one page with the runner\u2019s name, the <b>Certificate message</b>, their fastest mile, best 2 miles and how much they improved, and the season\u2019s races. Tapping the picture shows it full screen, to zoom in. <b>Share</b> sends it as a picture, to email, print or keep. <b>Settings &gt; End of season &gt; Runner certificate</b> says where it shows, for the whole team: <b>In the app</b> for coaches, <b>On the banquet page</b> for parents.',
-  '<b>Settings &gt; About</b> shows <b>Usage</b> for every coach: how often the app is opened and by how many coaches, and how often the banquet page is opened and on how many phones, and how often certificates are opened and shared. A phone is counted by a random code its browser keeps, nothing else; <b>Forget phone codes</b> deletes the codes and keeps the counts.']},
+  '<b>Settings &gt; About</b> shows <b>Usage</b> for every coach: how often the app is opened and by how many coaches, and how often the banquet page is opened and on how many phones, and how often certificates are opened and shared and replays are watched. A phone is counted by a random code its browser keeps, nothing else; <b>Forget phone codes</b> deletes the codes and keeps the counts.']},
  {t:'Troubleshooting', p:[
   '<b>The build on About doesn\u2019t match what was deployed.</b> Tap <b>Check for updates</b> on About, then <b>Update</b>. If it still comes up old after closing and reopening the app, delete the home screen icon and add it again.',
   '<b>A naming phone says No update for 30s.</b> It has lost touch with the database. The timer isn\u2019t affected, and names catch up once the signal comes back.',
@@ -2729,7 +2729,7 @@ document.addEventListener('visibilitychange',function(){
    never who. Sent and forgotten: with no signal nothing is counted, and
    nothing ever waits on it. */
 var ASCREEN={hub:'home', home:'events', results:'results', runners:'runners', runner:'runner', season:'season', settings:'settings',
-  meet:'event', timing:'clock', recon:'naming', split:'splits', mscore:'meetscores'};
+  meet:'event', timing:'clock', recon:'naming', split:'splits', mscore:'meetscores', replay:'replay'};
 var aLast=null, aHidAt=0, AOPEN_GAP=30*60000, AOPEN_WAIT=3000;
 function aCount(screen){
   if(VIEW || !screen || !signedIn()) return;
@@ -6529,7 +6529,7 @@ function renderAbout(){
    phones). Numbers only: no account and no phone code reaches a screen.
    VISITS moved here from the Banquet page. */
 var US_APP=null, US_BQ=null, US_OPEN={app:false, bq:false};
-var US_APP_SCREENS=[['home','Home'],['events','Calendar'],['results','Results'],['runners','Runners'],['runner','Runner pages'],['season','Season'],
+var US_APP_SCREENS=[['home','Home'],['events','Calendar'],['results','Results'],['replay','Replays'],['runners','Runners'],['runner','Runner pages'],['season','Season'],
   ['settings','Settings'],['event','Event setup'],['clock','Clock'],['naming','Naming'],['splits','Splits'],['meetscores','Meet scores'],
   /* 5.43: the season certificate, opened and shared (0032) */
   ['cert','Certificates opened'],['certshare','Certificates shared']];
@@ -12141,7 +12141,7 @@ function vCarousel(ph){
 /* 5.12: visits, counted in the database (0023): one 'open' when the link
    loads, one view each time a parent lands on a screen. Counts only, sent and
    forgotten; nothing is kept on the phone. */
-var VSCREEN={vhome:'home', home:'events', results:'results', runners:'runners', runner:'runner', season:'season'};
+var VSCREEN={vhome:'home', home:'events', results:'results', runners:'runners', runner:'runner', season:'season', replay:'replay'};
 /* 5.38: and phones (0030). The first visit makes a random code for this
    browser and keeps it here, so the database can count each phone once a day
    and screen. Nothing else about the phone goes with it, and no screen ever
@@ -12293,7 +12293,7 @@ function bqDraw(){
    screen. Opening it from here counts too.
    5.33: at the bottom of the page, one row that opens in place, shut each
    time the page opens. The row carries the opens in all. */
-var BQ_SCREENS=[['home','Home'],['events','Events'],['results','Results'],['runners','Runners'],['runner','Runner pages'],['season','Season'],
+var BQ_SCREENS=[['home','Home'],['events','Events'],['results','Results'],['replay','Replays'],['runners','Runners'],['runner','Runner pages'],['season','Season'],
   ['cert','Certificates opened'],['certshare','Certificates shared']];
 function bqRow(el){
   var i=+el.getAttribute('data-i'), p=BQ_PH[i], img=el.querySelector('img'), cap=el.querySelector('input');
