@@ -1348,6 +1348,12 @@ html,body{background:#050C1C}
 .rpmap text{fill:var(--ink);font-size:30px;paint-order:stroke;stroke:#071225;stroke-width:7px;stroke-linejoin:round}
 .rpmap .rd text{fill:#6F87AA;font-size:25px}
 .rpnote{flex:0 0 auto;font-size:12px;color:var(--ink-soft);text-align:center;padding:6px 16px 0}
+.rpmap text.rptag{fill:var(--pick);font-size:34px;font-weight:700}
+/* 5.70: say that a name can be followed. */
+.rptap{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 16px;border-bottom:1px solid var(--rule);color:var(--pick);font-size:14px;font-weight:600;text-align:center}
+.rptap[hidden]{display:none}
+.rptap svg{width:18px;height:18px;flex:0 0 auto}
+.rptap span{min-width:0}
 .rpdraw{flex:0 0 auto;margin:8px 12px 0;min-height:42px;border:1px solid var(--pick);border-radius:9px;background:var(--chalk);
   color:var(--ink);font-size:15px;font-weight:600}
 .rpdraw.again{border-color:var(--rule);min-height:36px;font-size:13px;font-weight:500}
@@ -1770,6 +1776,7 @@ html,body{background:#050C1C}
     <input type="range" id="rpScrub" min="0" max="1000" step="1" value="0" aria-label="Race time">
     <button type="button" class="rpspd num" id="rpSpd" aria-label="Replay speed">20&#215;</button>
   </div>
+  <div class="rptap" id="rpTap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span id="rpTapText" aria-live="polite"></span></div>
   <div class="scroll" id="rpList"></div>
 </section>
 
@@ -2055,7 +2062,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.69';
+var BUILD='v5.70';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2458,7 +2465,7 @@ var HOW=[
   'Grade, displacers, gap to first and records can each be turned off in <b>Settings &gt; Results display</b>. Those choices are per phone.',
   '<b>Settings &gt; Results display</b> picks <b>Tenths</b> or <b>Hundredths</b> for every finished time, for the whole team: every coach\u2019s phone and the banquet page follow it. A time entered to the second reads 7:50 either way. The race clock doesn\u2019t change.']},
  {t:'Replay', p:[
-  'On a finished race, tap <b>Replay the race</b>. Our runners are coral and other schools are faint gray. Tap one of our names to find that runner\u2019s dot. Finish times and mile splits are real, and the running in between is drawn.',
+  'On a finished race, tap <b>Replay the race</b>. Our runners are coral and other schools are faint gray. Tap one of our names to follow that runner. Their dot gets a circle and their name. Tap again to stop. Finish times and mile splits are real, and the running in between is drawn.',
   'If we don\u2019t have the course shape, a round stand-in shows until someone taps <b>Draw this course</b>. Trace from the start with your finger, over a map picture if you have one. <b>Come back the same way</b> makes your line stick to the stretch you already drew. The mile mark is placed for you; drag it if it\u2019s off. <b>Save course</b> keeps it for every race there at that distance.',
   'Parents get the replay on the banquet page too, without the drawing button.']},
  {t:'Saving and sync', p:[
@@ -8144,6 +8151,16 @@ function rpRender(){
   who.others.forEach(function(o){ o.k=rpKnots(o.F,[],shape,D); });
   who.ours.forEach(function(o){ o.k=rpKnots(o.F,o.splits,shape,D); });
   who.ours.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  /* The name that rides with a followed dot: the first name, with a last
+     initial where two of ours in this race share it, and the whole name where
+     that still wouldn't tell them apart. */
+  var firsts={}, shorts={};
+  who.ours.forEach(function(o){
+    var w=o.name.trim().split(/\s+/);
+    o.first=w[0]; o.short=w.length>1 ? w[0]+' '+w[w.length-1].charAt(0)+'.' : o.name;
+    firsts[o.first]=(firsts[o.first]||0)+1; shorts[o.short]=(shorts[o.short]||0)+1;
+  });
+  who.ours.forEach(function(o){ o.tag=firsts[o.first]<2 ? o.first : (shorts[o.short]<2 ? o.short : o.name); });
   var end=0; who.ours.concat(who.others).forEach(function(o){ end=Math.max(end,o.F); });
   rpStop();
   RP={race:f.race.id, T:0, END:end, playing:false, spd:(RP&&RP.spd)||20, last:0, raf:null, pick:null,
@@ -8158,11 +8175,14 @@ function rpRender(){
   var dots=who.others.map(function(){ return '<circle r="8" fill="#C3CEDF" fill-opacity=".55"/>'; }).join('')+
            who.ours.map(function(o){ return '<circle r="14" fill="#F2664E" stroke="#fff" stroke-width="3" data-id="'+o.id+'"/>'; }).join('');
   $('rpMap').innerHTML='<svg viewBox="160 55 960 640" role="img" aria-label="Course map">'+scene.svg+
-    '<g class="rpdots">'+dots+'</g><circle class="rpring" r="25" fill="none" stroke="#72E4FF" stroke-width="5" display="none"/></svg>';
+    '<g class="rpdots">'+dots+'</g><circle class="rpring" r="25" fill="none" stroke="#72E4FF" stroke-width="5" display="none"/>'+
+    '<text class="rptag" text-anchor="middle" display="none"></text></svg>';
   var all=$('rpMap').querySelectorAll('.rpdots circle');
   who.others.forEach(function(o,i){ o.el=all[i]; });
   who.ours.forEach(function(o,i){ o.el=all[who.others.length+i]; });
   RP.ring=$('rpMap').querySelector('.rpring');
+  RP.tag=$('rpMap').querySelector('.rptag');
+  $('rpTap').hidden=!who.ours.length;
 
   $('rpList').innerHTML=who.ours.map(function(o){
     return '<button type="button" class="rrow home" data-id="'+o.id+'" aria-pressed="false"><span class="pl num"></span><span class="who">'+esc(o.name)+'<span class="rpmv"></span></span><span class="tm num"></span></button>';
@@ -8191,10 +8211,16 @@ function rpPaint(){
     return {x:x, y:y};
   }
   RP.others.forEach(function(o,i){ place(o, ((i*37)%13-6)*RP.lane); });
-  var picked=null;
-  RP.ours.forEach(function(o){ var at=place(o,0); if(o.id===RP.pick) picked=at; });
-  if(picked){ RP.ring.removeAttribute('display'); RP.ring.setAttribute('cx',rpRound(picked.x)); RP.ring.setAttribute('cy',rpRound(picked.y)); }
-  else RP.ring.setAttribute('display','none');
+  var picked=null, sel=null;
+  RP.ours.forEach(function(o){ var at=place(o,0); if(o.id===RP.pick){ picked=at; sel=o; } });
+  if(picked){
+    RP.ring.removeAttribute('display'); RP.ring.setAttribute('cx',rpRound(picked.x)); RP.ring.setAttribute('cy',rpRound(picked.y));
+    /* Above the dot, below it near the top of the map, never off a side. */
+    rpSet(RP.tag, sel.tag); RP.tag.removeAttribute('display');
+    RP.tag.setAttribute('x',rpRound(Math.min(1030,Math.max(250,picked.x))));
+    RP.tag.setAttribute('y',rpRound(picked.y<121 ? picked.y+62 : picked.y-36));
+  } else { RP.ring.setAttribute('display','none'); RP.tag.setAttribute('display','none'); }
+  rpSet($('rpTapText'), sel ? 'Following '+sel.tag.replace(/\.$/,'')+'. Tap again to stop.' : 'Tap a name to follow them in the race');
 
   /* Finished first, in finish order; then whoever is furthest along. */
   var now=RP.ours.slice().sort(function(a,b){
