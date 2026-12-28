@@ -2459,7 +2459,8 @@ var HOW=[
   '<b>Settings &gt; Results display</b> picks <b>Tenths</b> or <b>Hundredths</b> for every finished time, for the whole team: every coach\u2019s phone and the banquet page follow it. A time entered to the second reads 7:50 either way. The race clock doesn\u2019t change.']},
  {t:'Replay', p:[
   'On a finished race, tap <b>Replay the race</b>. Our runners are coral and other schools are faint gray. Tap one of our names to find that runner\u2019s dot. Finish times and mile splits are real, and the running in between is drawn.',
-  'If we don\u2019t have the course shape, a round stand-in shows until someone taps <b>Draw this course</b>. Trace from the start with your finger, over a map picture if you have one. <b>Come back the same way</b> makes your line stick to the stretch you already drew. The mile mark is placed for you; drag it if it\u2019s off. <b>Save course</b> keeps it for every race there at that distance.']},
+  'If we don\u2019t have the course shape, a round stand-in shows until someone taps <b>Draw this course</b>. Trace from the start with your finger, over a map picture if you have one. <b>Come back the same way</b> makes your line stick to the stretch you already drew. The mile mark is placed for you; drag it if it\u2019s off. <b>Save course</b> keeps it for every race there at that distance.',
+  'Parents get the replay on the banquet page too, without the drawing button.']},
  {t:'Saving and sync', p:[
   'Everything is saved on the phone the moment it happens, so a race can be timed with no signal at all. When the phone is signed in and online, it\u2019s sent to the database, where every other phone can see it.',
   'The line above the share buttons on results says where things stand. <b>Saved to the database</b> is what you want to see. <b>Not signed in</b> or <b>Offline</b> with a number waiting means the results are safe on this phone, but nobody else has them yet.',
@@ -8099,7 +8100,7 @@ function rpSceneStand(D){
 
 /* ---- the replay screen ---- */
 function canReplay(){
-  if(VIEW || !S) return false;
+  if(!S) return false;
   var f=findRace(S.meetId,S.raceId);
   return !!f && raceState(f.race)==='done' && !hasTwoDists(f.meet) && (f.race.fin||[]).some(function(x){ return x.ms>0; });
 }
@@ -8145,7 +8146,7 @@ function rpRender(){
   $('rpNote').textContent=[course.kind==='stand'?'A stand-in shape.':'', who.others.length?'Gray is other schools.':'',
     course.kind==='stand' ? '' : (timed ? 'Only finishes and splits are timed.' : 'Only finishes are timed.')].filter(Boolean).join(' ');
   var btn=$('rpDraw');
-  btn.hidden=helperNow() || course.kind==='brook';
+  btn.hidden=!!VIEW || helperNow() || course.kind==='brook';
   btn.textContent=course.kind==='stand' ? 'Draw this course' : 'Draw it again';
   btn.classList.toggle('again', course.kind!=='stand');
   rpPaint();
@@ -11967,7 +11968,7 @@ $('rnBack').addEventListener('click',function(){ show(backTo==='vhome' ? 'vhome'
    kept on the parent's phone: localStorage is memory for the viewer (top of
    this script), and sbFetch answers from the season read instead of the
    network. */
-var VIEW_IDS=['vhome','home','runners','season','runner','results','mscore'];
+var VIEW_IDS=['vhome','home','runners','season','runner','results','replay','mscore'];
 var VDATA=null, VPAGE=null, VSTATE='wait';
 function vRpc(fn,args){
   return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',
@@ -12017,6 +12018,7 @@ function vLoad(){
     try{ localStorage.setItem(RKEY_G,g); localStorage.setItem(RKEY_B,b); if(VPAGE.team) localStorage.setItem(TKEY,VPAGE.team); }catch(e){}
     $('rosterG').value=g; $('rosterB').value=b;
     mergePulled(VDATA.meets||[], VDATA.races||[], {});
+    (VDATA.meets||[]).forEach(function(x){ var m=findMeet(x.id), c=courseClean(x.course); if(m && c) m.course=c; });
     var all=[];
     SEASON.meets.forEach(function(m){ (m.races||[]).forEach(function(r){ all.push(r); }); });
     all.forEach(function(r){
