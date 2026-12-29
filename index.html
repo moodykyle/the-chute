@@ -1343,11 +1343,21 @@ html,body{background:#050C1C}
 .rphead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 8px;flex:0 0 auto}
 .rpwho{flex:1;min-width:0}
 .rpclock{flex:0 0 auto;font-size:40px;font-weight:700;line-height:1;white-space:nowrap}
-.rpmap{margin:0 12px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#071225;flex:0 0 auto}
+.rpmap{position:relative;margin:0 12px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#071225;flex:0 0 auto}
 .rpmap svg{display:block;width:100%;height:auto;max-height:38vh}
 .rpmap text{fill:var(--ink);font-size:30px;paint-order:stroke;stroke:#071225;stroke-width:7px;stroke-linejoin:round}
 .rpmap .rd text{fill:#6F87AA;font-size:25px}
 .rpnote{flex:0 0 auto;font-size:12px;color:var(--ink-soft);text-align:center;padding:6px 16px 0}
+.rpmap text.rptag{fill:var(--pick);font-size:34px;font-weight:700}
+/* 5.71: the whole course in a corner while the map is zoomed on one runner. */
+.rpmap .rpmini{position:absolute;top:8px;right:8px;width:30%;max-width:130px;padding:3px;border:1px solid var(--rule);border-radius:8px;background:#0b1933;pointer-events:none}
+.rpmap .rpmini[hidden]{display:none}
+.rpmap .rpmini svg{display:block;width:100%;height:auto;max-height:none}
+/* 5.70: say that a name can be followed. */
+.rptap{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 16px;border-bottom:1px solid var(--rule);color:var(--pick);font-size:14px;font-weight:600;text-align:center}
+.rptap[hidden]{display:none}
+.rptap svg{width:18px;height:18px;flex:0 0 auto}
+.rptap span{min-width:0}
 .rpdraw{flex:0 0 auto;margin:8px 12px 0;min-height:42px;border:1px solid var(--pick);border-radius:9px;background:var(--chalk);
   color:var(--ink);font-size:15px;font-weight:600}
 .rpdraw.again{border-color:var(--rule);min-height:36px;font-size:13px;font-weight:500}
@@ -1770,6 +1780,7 @@ html,body{background:#050C1C}
     <input type="range" id="rpScrub" min="0" max="1000" step="1" value="0" aria-label="Race time">
     <button type="button" class="rpspd num" id="rpSpd" aria-label="Replay speed">20&#215;</button>
   </div>
+  <div class="rptap" id="rpTap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><span id="rpTapText" aria-live="polite"></span></div>
   <div class="scroll" id="rpList"></div>
 </section>
 
@@ -2055,7 +2066,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.69';
+var BUILD='v5.71';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2458,7 +2469,7 @@ var HOW=[
   'Grade, displacers, gap to first and records can each be turned off in <b>Settings &gt; Results display</b>. Those choices are per phone.',
   '<b>Settings &gt; Results display</b> picks <b>Tenths</b> or <b>Hundredths</b> for every finished time, for the whole team: every coach\u2019s phone and the banquet page follow it. A time entered to the second reads 7:50 either way. The race clock doesn\u2019t change.']},
  {t:'Replay', p:[
-  'On a finished race, tap <b>Replay the race</b>. Our runners are coral and other schools are faint gray. Tap one of our names to find that runner\u2019s dot. Finish times and mile splits are real, and the running in between is drawn.',
+  'On a finished race, tap <b>Replay the race</b>. Our runners are coral and other schools are faint gray. Tap one of our names to zoom in and follow that runner. A small map shows where they are on the course. Tap again to see the whole course. Finish times and mile splits are real, and the running in between is drawn.',
   'If we don\u2019t have the course shape, a round stand-in shows until someone taps <b>Draw this course</b>. Trace from the start with your finger, over a map picture if you have one. <b>Come back the same way</b> makes your line stick to the stretch you already drew. The mile mark is placed for you; drag it if it\u2019s off. <b>Save course</b> keeps it for every race there at that distance.',
   'Parents get the replay on the banquet page too, without the drawing button.']},
  {t:'Saving and sync', p:[
@@ -8066,7 +8077,8 @@ function rpOnLine(d,um,dm){
 
 /* ---- the map ---- */
 function rpDot(x,y,r,extra){ return '<circle cx="'+rpRound(x)+'" cy="'+rpRound(y)+'" r="'+r+'" '+extra+'/>'; }
-function rpText(x,y,t,mid){ return '<text x="'+rpRound(x)+'" y="'+rpRound(y)+'"'+(mid?' text-anchor="middle"':'')+'>'+t+'</text>'; }
+function rpText(x,y,t,mid,at){ return '<text x="'+rpRound(x)+'" y="'+rpRound(y)+'"'+(mid?' text-anchor="middle"':'')+
+  (at?' data-ax="'+rpRound(at[0])+'" data-ay="'+rpRound(at[1])+'"':'')+'>'+t+'</text>'; }
 function rpStroke(p,col,w,extra){ return '<path d="'+rpSmooth(p)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" '+(extra||'')+'/>'; }
 var RP_BLUE='#72E4FF', RP_GOLD='#FFC861', RP_SHADE='rgba(72,140,230,.20)';
 function rpArrow(line,x,y,col,back,lo,hi){
@@ -8089,8 +8101,8 @@ function rpSceneBrook(D){
   [[720,525],[1018,355],[720,140],[330,258]].forEach(function(q){ h+=rpArrow(line,q[0],q[1],RP_BLUE,false,a,b); });
   [[850,484],[985,238],[500,166],[270,295]].forEach(function(q){ h+=rpArrow(line,q[0],q[1],RP_GOLD,true,a,b); });
   h+=rpArrow(line,400,473,RP_BLUE,false,0,a)+rpArrow(line,405,651,RP_BLUE,false,0,a)+rpArrow(line,598,495,RP_GOLD,false,i2*6,line.s.length-1);
-  h+=rpDot(p[0][0],p[0][1],13,'fill="#fff"')+rpText(600,460,'Start / finish')+
-     rpDot(mi[0],mi[1],11,'fill="#fff" stroke="#071225" stroke-width="3"')+rpText(mi[0]+10,mi[1]+46,'Mile');
+  h+=rpDot(p[0][0],p[0][1],13,'fill="#fff"')+rpText(600,460,'Start / finish',false,p[0])+
+     rpDot(mi[0],mi[1],11,'fill="#fff" stroke="#071225" stroke-width="3"')+rpText(mi[0]+10,mi[1]+46,'Mile',false,mi);
   return {svg:h, line:line, um:rpNear(line,mi[0],mi[1],.55).u, lane:2.1};
 }
 /* A drawn course, fitted to the same box whatever size it was drawn at. */
@@ -8102,14 +8114,14 @@ function rpFit(pts){
 }
 function rpEnds(a,b,under){
   var near=Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))<60;
-  var h=rpDot(a[0],a[1],13,'fill="#fff"')+rpText(a[0],a[1]+(under?52:-24),near?'Start / finish':'Start',true);
-  if(!near) h+=rpDot(b[0],b[1],13,'fill="#fff"')+rpText(b[0],b[1]+48,'Finish',true);
+  var h=rpDot(a[0],a[1],13,'fill="#fff"')+rpText(a[0],a[1]+(under?52:-24),near?'Start / finish':'Start',true,a);
+  if(!near) h+=rpDot(b[0],b[1],13,'fill="#fff"')+rpText(b[0],b[1]+48,'Finish',true,b);
   return h;
 }
 function rpMileMark(line,um){
   if(um==null) return '';
   var q=rpAt(line,um);
-  return rpDot(q.x,q.y,11,'fill="#fff" stroke="#071225" stroke-width="3"')+rpText(q.x,q.y+46,'1 mile',true);
+  return rpDot(q.x,q.y,11,'fill="#fff" stroke="#071225" stroke-width="3"')+rpText(q.x,q.y+46,'1 mile',true,[q.x,q.y]);
 }
 function rpSceneDrawn(c,D){
   var p=rpFit(c.pts), line=rpLine(p), um=D>MILE_M*1.05 ? c.mile : null;
@@ -8125,6 +8137,96 @@ function rpSceneStand(D){
   var line=rpLine(p), um=D>MILE_M*1.05 ? MILE_M/D : null;
   return {svg:rpStroke(p,'rgba(72,140,230,.18)',44)+rpStroke(p,'rgba(132,196,255,.55)',3,'stroke-dasharray="5 16"')+
               rpEnds(p[0],p[p.length-1])+rpMileMark(line,um), line:line, um:um, lane:3};
+}
+
+/* ---- following one runner (5.71) ----
+   The map closes in on the followed dot. Zooming alone would only make a
+   bigger clump, so dots, lines and labels grow far less than the ground does.
+   At full width everything is exactly as drawn. */
+var RP_ZOOM=4.5, RP_GLIDE=450;
+/* Every size on the map that has to be held back, with what it started as and
+   how much bigger it may look at full zoom. */
+function rpFitList(svg){
+  var out=[];
+  function add(el,kind,base,boost){ out.push({el:el, kind:kind, base:base, boost:boost}); }
+  Array.prototype.forEach.call(svg.querySelectorAll('circle,path,text'),function(el){
+    var tag=el.tagName.toLowerCase(), cls=el.getAttribute('class')||'', sw=+el.getAttribute('stroke-width')||0;
+    if(tag==='circle'){
+      var ours=el.getAttribute('data-id'), dot=el.parentNode.getAttribute('class')==='rpdots';
+      add(el,'r',+el.getAttribute('r'), cls==='rpring'?1.6:(ours?1.45:(dot?1.25:1.3)));
+      if(ours) out[out.length-1].id=ours;
+      if(sw) add(el,'stroke-width',sw,1.2);
+    } else if(tag==='path'){
+      var at=el.getAttribute('transform'), dash=el.getAttribute('stroke-dasharray');
+      if(at) add(el,'arrow',at,1.5);
+      else {
+        if(sw) add(el,'stroke-width',sw, sw>=40?1.6:(sw>=20?2.2:1.3));
+        if(dash) add(el,'stroke-dasharray',dash,1.3);
+      }
+    } else {
+      add(el,'text', cls==='rptag'?34:(el.parentNode.getAttribute('class')==='rd'?25:30), cls==='rptag'?1.35:1.2);
+      if(el.hasAttribute('data-ax')) add(el,'label',
+        {x:+el.getAttribute('x'), y:+el.getAttribute('y'), ax:+el.getAttribute('data-ax'), ay:+el.getAttribute('data-ay')},1.2);
+    }
+  });
+  return out;
+}
+/* How much to multiply a size by at zoom z. */
+function rpHeld(z,boost){ return (1+(boost-1)*(1-1/z)/(1-1/RP_ZOOM))/z; }
+function rpZoomFit(){
+  var z=RP.cam.z, key=z.toFixed(4)+' '+RP.pick;
+  if(key===RP.fitKey) return;
+  RP.fitKey=key;
+  var full=z===1;
+  RP.fit.forEach(function(q){
+    var f=rpHeld(z, q.id && q.id===RP.pick ? 1.9 : q.boost);
+    if(q.kind==='arrow') q.el.setAttribute('transform', full ? q.base : q.base+' scale('+f.toFixed(4)+')');
+    else if(q.kind==='stroke-dasharray') q.el.setAttribute(q.kind, full ? q.base : String(q.base).split(/[ ,]+/).map(function(v){ return (v*f).toFixed(2); }).join(' '));
+    else if(q.kind==='text'){ q.el.style.fontSize=full?'':(q.base*f).toFixed(2)+'px'; q.el.style.strokeWidth=full?'':(7*f).toFixed(2)+'px'; }
+    else if(q.kind==='label'){
+      q.el.setAttribute('x', rpRound(q.base.ax+(q.base.x-q.base.ax)*f));
+      q.el.setAttribute('y', rpRound(q.base.ay+(q.base.y-q.base.ay)*f));
+    }
+    else q.el.setAttribute(q.kind, full ? q.base : (q.base*f).toFixed(2));
+  });
+}
+function rpStill(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+/* Puts the view where it belongs for this instant: on the followed runner, or
+   the whole course. A change from one to the other glides. The width of the
+   view changes evenly, which keeps the runner on screen the whole way. */
+function rpCamera(key,x,y){
+  var c=RP.cam, to=key ? {x:x, y:y, z:RP_ZOOM} : {x:640, y:375, z:1};
+  if(c.key!==key){ c.from={x:c.x, y:c.y, z:c.z}; c.key=key; c.t0=Date.now(); }
+  var p=(!c.from || rpStill()) ? 1 : Math.min(1,(Date.now()-c.t0)/RP_GLIDE), s=p*p*(3-2*p);
+  if(p>=1){ c.x=to.x; c.y=to.y; c.z=to.z; c.from=null; }
+  else {
+    c.x=c.from.x+(to.x-c.from.x)*s; c.y=c.from.y+(to.y-c.from.y)*s;
+    c.z=1/(1/c.from.z+(1/to.z-1/c.from.z)*s);
+    rpGlide();
+  }
+  var w=960/c.z, h=640/c.z, box=[c.x-w/2, c.y-h/2, w, h].map(function(v){ return Math.round(v*100)/100; }).join(' ');
+  if(RP.svg.getAttribute('viewBox')!==box) RP.svg.setAttribute('viewBox', box);
+  rpZoomFit();
+}
+/* Carries a glide through while the replay is paused. */
+function rpGlide(){
+  var R=RP; if(!R || R.camRaf!=null) return;
+  R.camRaf=rpFrame(function(){ R.camRaf=null; if(R===RP && onScreen('replay')) rpPaint(); });
+}
+/* The course alone, small, for the corner. */
+function rpMiniMap(svg){
+  var box=document.createElement('div'), mini=svg.cloneNode(true);
+  box.className='rpmini'; box.setAttribute('aria-hidden','true'); box.hidden=true;
+  mini.removeAttribute('role'); mini.removeAttribute('aria-label');
+  Array.prototype.forEach.call(mini.querySelectorAll('.rpdots,.rd,circle,text'),function(el){ el.parentNode.removeChild(el); });
+  Array.prototype.forEach.call(mini.querySelectorAll('path'),function(el){
+    if(el.getAttribute('transform') || +el.getAttribute('stroke-width')>=20) el.parentNode.removeChild(el);
+    else { el.setAttribute('stroke-width','16'); el.removeAttribute('stroke-dasharray'); }
+  });
+  var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  dot.setAttribute('r','42'); dot.setAttribute('fill','#F2664E'); dot.setAttribute('stroke','#fff'); dot.setAttribute('stroke-width','12');
+  mini.appendChild(dot); box.appendChild(mini);
+  return {box:box, dot:dot};
 }
 
 /* ---- the replay screen ---- */
@@ -8144,6 +8246,16 @@ function rpRender(){
   who.others.forEach(function(o){ o.k=rpKnots(o.F,[],shape,D); });
   who.ours.forEach(function(o){ o.k=rpKnots(o.F,o.splits,shape,D); });
   who.ours.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  /* The name that rides with a followed dot: the first name, with a last
+     initial where two of ours in this race share it, and the whole name where
+     that still wouldn't tell them apart. */
+  var firsts={}, shorts={};
+  who.ours.forEach(function(o){
+    var w=o.name.trim().split(/\s+/);
+    o.first=w[0]; o.short=w.length>1 ? w[0]+' '+w[w.length-1].charAt(0)+'.' : o.name;
+    firsts[o.first]=(firsts[o.first]||0)+1; shorts[o.short]=(shorts[o.short]||0)+1;
+  });
+  who.ours.forEach(function(o){ o.tag=firsts[o.first]<2 ? o.first : (shorts[o.short]<2 ? o.short : o.name); });
   var end=0; who.ours.concat(who.others).forEach(function(o){ end=Math.max(end,o.F); });
   rpStop();
   RP={race:f.race.id, T:0, END:end, playing:false, spd:(RP&&RP.spd)||20, last:0, raf:null, pick:null,
@@ -8158,11 +8270,20 @@ function rpRender(){
   var dots=who.others.map(function(){ return '<circle r="8" fill="#C3CEDF" fill-opacity=".55"/>'; }).join('')+
            who.ours.map(function(o){ return '<circle r="14" fill="#F2664E" stroke="#fff" stroke-width="3" data-id="'+o.id+'"/>'; }).join('');
   $('rpMap').innerHTML='<svg viewBox="160 55 960 640" role="img" aria-label="Course map">'+scene.svg+
-    '<g class="rpdots">'+dots+'</g><circle class="rpring" r="25" fill="none" stroke="#72E4FF" stroke-width="5" display="none"/></svg>';
+    '<g class="rpdots">'+dots+'</g><circle class="rpring" r="25" fill="none" stroke="#72E4FF" stroke-width="5" display="none"/>'+
+    '<text class="rptag" text-anchor="middle" display="none"></text></svg>';
   var all=$('rpMap').querySelectorAll('.rpdots circle');
   who.others.forEach(function(o,i){ o.el=all[i]; });
   who.ours.forEach(function(o,i){ o.el=all[who.others.length+i]; });
   RP.ring=$('rpMap').querySelector('.rpring');
+  RP.tag=$('rpMap').querySelector('.rptag');
+  RP.svg=$('rpMap').querySelector('svg');
+  var mini=rpMiniMap(RP.svg);
+  RP.mini=mini.box; RP.miniDot=mini.dot; $('rpMap').appendChild(mini.box);
+  RP.fit=rpFitList(RP.svg); RP.fitKey=''; RP.camRaf=null;
+  RP.labels=Array.prototype.slice.call(RP.svg.querySelectorAll('text[data-ax]'));
+  RP.cam={x:640, y:375, z:1, key:'', from:null, t0:0};
+  $('rpTap').hidden=!who.ours.length;
 
   $('rpList').innerHTML=who.ours.map(function(o){
     return '<button type="button" class="rrow home" data-id="'+o.id+'" aria-pressed="false"><span class="pl num"></span><span class="who">'+esc(o.name)+'<span class="rpmv"></span></span><span class="tm num"></span></button>';
@@ -8191,10 +8312,31 @@ function rpPaint(){
     return {x:x, y:y};
   }
   RP.others.forEach(function(o,i){ place(o, ((i*37)%13-6)*RP.lane); });
-  var picked=null;
-  RP.ours.forEach(function(o){ var at=place(o,0); if(o.id===RP.pick) picked=at; });
-  if(picked){ RP.ring.removeAttribute('display'); RP.ring.setAttribute('cx',rpRound(picked.x)); RP.ring.setAttribute('cy',rpRound(picked.y)); }
-  else RP.ring.setAttribute('display','none');
+  var picked=null, sel=null;
+  RP.ours.forEach(function(o){ var at=place(o,0); if(o.id===RP.pick){ picked=at; sel=o; } });
+  /* Once they're home there is nothing to close in on, so the course comes back. */
+  rpCamera(picked?sel.id:'', picked?picked.x:0, picked?picked.y:0);
+  RP.mini.hidden=!picked;
+  if(picked){
+    var c=RP.cam, vx=c.x-480/c.z, vy=c.y-320/c.z, f=rpHeld(c.z,1.35);
+    RP.miniDot.setAttribute('cx',rpRound(picked.x)); RP.miniDot.setAttribute('cy',rpRound(picked.y));
+    RP.ring.removeAttribute('display'); RP.ring.setAttribute('cx',rpRound(picked.x)); RP.ring.setAttribute('cy',rpRound(picked.y));
+    /* Above the dot, below it near the top of the view, never off a side. */
+    rpSet(RP.tag, sel.tag); RP.tag.removeAttribute('display');
+    RP.tag.setAttribute('x',rpRound(Math.min(vx+960/c.z-90*f, Math.max(vx+90*f, picked.x))));
+    RP.tag.setAttribute('y',rpRound(picked.y-vy<66*f ? picked.y+62*f : picked.y-36*rpHeld(c.z,1.45)));
+  } else { RP.ring.setAttribute('display','none'); RP.tag.setAttribute('display','none'); }
+  RP.labels.forEach(function(el){
+    var hide=false;
+    if(picked){
+      var n=rpHeld(RP.cam.z,1.35), x=+el.getAttribute('x')+(el.hasAttribute('text-anchor')?0:80*n);
+      hide=Math.abs(x-RP.tag.getAttribute('x'))<140*n && Math.abs(el.getAttribute('y')-RP.tag.getAttribute('y'))<34*n;
+    }
+    el.style.visibility=hide?'hidden':'';
+  });
+  var called=sel ? sel.tag.replace(/\.$/,'') : '';
+  rpSet($('rpTapText'), !sel ? 'Tap a name to follow them in the race' :
+    (sel.done ? sel.tag+' has finished. Tap again to stop.' : 'Following '+called+'. Tap again to zoom out.'));
 
   /* Finished first, in finish order; then whoever is furthest along. */
   var now=RP.ours.slice().sort(function(a,b){
@@ -10100,7 +10242,10 @@ $('rpScrub').addEventListener('input',function(){ if(!RP) return; rpStop(); RP.T
 $('rpList').addEventListener('click',function(e){
   var row=e.target.closest ? e.target.closest('.rrow') : null; if(!RP || !row) return;
   var id=row.getAttribute('data-id'); RP.pick=(RP.pick===id?null:id);
-  RP.ours.forEach(function(o){ var on=o.id===RP.pick; o.row.classList.toggle('picked',on); o.row.setAttribute('aria-pressed',on?'true':'false'); });
+  RP.ours.forEach(function(o){
+    var on=o.id===RP.pick; o.row.classList.toggle('picked',on); o.row.setAttribute('aria-pressed',on?'true':'false');
+    if(on) o.el.parentNode.appendChild(o.el);
+  });
   rpPaint();
 });
 $('dwBack').addEventListener('click',function(){ show('replay'); });
