@@ -1652,7 +1652,7 @@ html,body{background:#050C1C}
     </div>
     <div class="field">
       <label for="rosterG">Girls, one per line, fastest first</label>
-      <textarea id="rosterG" spellcheck="false" autocapitalize="words" placeholder="Sarah Jones, 8&#10;Ava Miller, 7&#10;Maya Patel, 6"></textarea>
+      <textarea id="rosterG" spellcheck="false" autocapitalize="words" placeholder="Jordan Avery, 8&#10;Riley Brooks, 7&#10;Casey Lin, 6"></textarea>
       <div class="hint" id="hintG">Not loaded.</div>
     </div>
     <div class="field">
@@ -2066,7 +2066,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.71';
+var BUILD='v5.73';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -3035,6 +3035,10 @@ function todayStr(){
   var d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
+/* 5.73: a season starts on 1 June, when summer practice does. From January
+   to May it is still last fall's, so its runner pages, certificates and
+   banquet page stay in reach. */
+function seasonNow(){ var t=todayStr(); return String(+t.slice(0,4)-(t.slice(5,7)<'06' ? 1 : 0)); }
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fmtDate(iso,withYear){
   if(!iso) return '';
@@ -4415,7 +4419,7 @@ function mergePulled(meets,races,upBefore){
      Only a meet that was already up when the pull asked counts: one the sync
      inserted while the pull was in flight is missing from a list that predates
      it, and dropping it made a just-saved test meet vanish until the next pull. */
-  var year=todayStr().slice(0,4), live={};
+  var year=seasonNow(), live={};
   meets.forEach(function(sm){ live[sm.id]=true; });
   SEASON.meets=SEASON.meets.filter(function(m){
     var goneElsewhere = m.up && !!(upBefore && upBefore[m.id]) && !live[m.id] && (m.date||'')>=year+'-01-01';
@@ -4617,7 +4621,7 @@ function mergeFinishes(r,rows){
 
 var RACE_COLS='id,meet_id,division,distance_m,second_distance_m,started_at,ended_at,shift_ms,timed_by,absent,completed_at';
 function pullMeets(){
-  var year=todayStr().slice(0,4), upBefore={};
+  var year=seasonNow(), upBefore={};
   SEASON.meets.forEach(function(m){ if(m.up) upBefore[m.id]=true; });
   return sbFetch('/rest/v1/meets?select=id,name,meet_date,venue,is_test,event_type,timing_mode,split_marks,on_charts&meet_date=gte.'+year+'-01-01',{auth:true})
     .then(function(res){
@@ -4794,7 +4798,7 @@ function renderSyncViews(){
 var ROSTER_SELECT='athlete_id,runner,first_name,last_name,division,grade,sort_seed';
 function rosterPath(){
   return '/rest/v1/roster_season?select='+ROSTER_SELECT+
-         '&season_year=eq.'+todayStr().slice(0,4)+
+         '&season_year=eq.'+seasonNow()+
          '&active=eq.true'+
          '&order=division.asc,sort_seed.asc.nullslast';
 }
@@ -4866,7 +4870,7 @@ function writeRoster(g,b,n){
   rosterPullMsg(n+' runners loaded from the database.',false);
 }
 function applyPulledRoster(rows){
-  var year=todayStr().slice(0,4);
+  var year=seasonNow();
   var g=rosterLines(rows,'F'), b=rosterLines(rows,'M');
   if(!g && !b){ rosterPullMsg('No active runners found for '+year+'.',true); return; }
   /* Ids are keyed by name, so storing them is safe whether or not the list
@@ -4964,7 +4968,7 @@ function pushAthlete(r,home){
   }).then(function(aid){
     if(!aid) return null;
     return sbFetch('/rest/v1/roster_entries',{method:'POST', auth:true, prefer:'return=minimal',
-        body:{athlete_id:aid, season_year:parseInt(todayStr().slice(0,4),10), grade:r.grade, sort_seed:900+r.ord}})
+        body:{athlete_id:aid, season_year:parseInt(seasonNow(),10), grade:r.grade, sort_seed:900+r.ord}})
     .then(function(res){ return (res.ok || res.status===409) ? aid : null; });
   }).then(function(aid){
     if(!aid){ athleteRest[k]=Date.now(); return false; }
@@ -6797,7 +6801,7 @@ function renderHome(){
   b.innerHTML='';
   var ub=VIEW ? null : updateBanner(); if(ub) b.appendChild(ub);
   var today=todayStr(), ms=meetsSorted();
-  $('seasonLabel').textContent=today.slice(0,4);
+  $('seasonLabel').textContent=seasonNow();
 
   if(!ms.length){ if(VIEW) b.innerHTML='<p class="hint">No results yet this season.</p>'; else b.appendChild(emptyState()); return; }
   if(openByHand && openMeet && !findMeet(openMeet)){ openMeet=null; openByHand=false; }
@@ -7519,7 +7523,7 @@ function openSheet(i){
               : testEv ? 'This is a test event, so they stay on this phone only.'
                     : 'They join the team roster on every phone once this one has signal.'),
         ok:'Add and name place '+(place+1),
-        fields:[{label:'Name, and a grade if you know it', value:'', placeholder:'Sarah Miller, 7'}],
+        fields:[{label:'Name, and a grade if you know it', value:'', placeholder:'Jordan Avery, 7'}],
         onOk:function(v){
           var gr=null, t=String(v[0]).trim();
           var gm=t.match(/[,\s]+([5-8])(?:st|nd|rd|th)?\s*$/i);
@@ -7674,8 +7678,8 @@ function openSheet(i){
   l.scrollTop=0;
 }
 var FIND_MIN=12;
-/* Match from the start of either name, so "dee" finds Dees and "mc" finds
-   McGoldrick. Matching anywhere inside a name would make "an" match half a
+/* Match from the start of either name, so "ree" finds Reeves and "mc" finds
+   McAllister. Matching anywhere inside a name would make "an" match half a
    roster. Matches keep the order they were in, which is prior-result order,
    so the best guess still sits on top.
 
@@ -8768,10 +8772,10 @@ function offParse(text){
   var known=[];
   rows.forEach(function(r){ if(r.school && known.indexOf(r.school)<0) known.push(r.school); });
   /* 5.19: HY-TEK text copied on a phone loses its runs of spaces, and its
-     grades are often blank, so "Corse, James Cliff Valley School" is all one
+     grades are often blank, so "Sample, Jordan Cliff Valley School" is all one
      run. Take one word after the comma as the first name and the rest as the
      school; a school that comes out that way on two or more lines is trusted,
-     and settles a two-word first name ("Groover, Sarah Cate St. Benedict"). */
+     and settles a two-word first name ("Sample, Casey Lee St. Benedict"). */
   var guess={};
   rows.forEach(function(r){
     if(r.mid==null || r.mid.indexOf(',')<1) return;
@@ -8864,9 +8868,9 @@ function olRoster(r){
 }
 /* One of ours on the sheet against the roster: the full name, or failing
    that one runner whose last name matches and whose first name is the same,
-   starts the other ("Sam", "Samuel") or shares its first three letters
-   ("Nico", "Nicholas"), or whose name holds every word of
-   the other ("Jules Chidester", "Jules Harper Chidester"). */
+   starts the other ("Will", "William") or shares its first three letters
+   ("Kate", "Katherine"), or whose name holds every word of
+   the other ("Jamie Ellis", "Jamie Lou Ellis"). */
 function olMatch(name, ros){
   var k=name.toLowerCase().replace(/\s+/g,' ').trim();
   var ex=ros.filter(function(p){ return p.name.toLowerCase().replace(/\s+/g,' ').trim()===k; });
@@ -8877,7 +8881,7 @@ function olMatch(name, ros){
     var v=p.name.toLowerCase().replace(/\s+/g,' ').trim().split(' '), f=v[0], l=v[v.length-1];
     if(l!==last) return false;
     if(f===first || f.indexOf(first)===0 || first.indexOf(f)===0) return true;
-    if(f.length>=3 && first.length>=3 && f.slice(0,3)===first.slice(0,3)) return true;   /* Nico, Nicholas */
+    if(f.length>=3 && first.length>=3 && f.slice(0,3)===first.slice(0,3)) return true;   /* Kate, Katherine */
     var all=function(a,b){ return a.every(function(x){ return b.indexOf(x)>=0; }); };
     return all(w,v) || all(v,w);
   });
@@ -9008,7 +9012,7 @@ function renderOffLoad(){
     h+='<div class="note">Checking the database\u2026</div>';
   } else if(!olRead){
     h+='<div class="field olpaste"><label for="olIn">Paste this race\u2019s official results</label>'+
-       '<textarea id="olIn" spellcheck="false" placeholder="1 Lila Sand 8 Atlanta International School 12:06.58 1">'+esc(olText)+'</textarea>'+
+       '<textarea id="olIn" spellcheck="false" placeholder="1 Jordan Sample 8 Atlanta International School 12:06.58 1">'+esc(olText)+'</textarea>'+
        '<div class="hint">Paste the race\u2019s MileSplit link, or open the race on MileSplit, select the whole list and copy it. The results table works, and so does its Completed version. One race at a time. Nothing is saved until you check it.</div></div>'+
        '<div class="pad"><div class="btnrow"><button type="button" id="olClear"'+(olText?'':' style="display:none"')+'>Clear</button>'+
        '<button type="button" class="go" id="olReadGo"'+(olBusy?' disabled':'')+'>'+(olBusy?'Getting the page\u2026':'Read it')+'</button></div></div>';
@@ -10891,7 +10895,7 @@ function renderHub(){
     var b=$('hubBody'); if(!b) return;
     b.innerHTML='';
     var hi=document.createElement('h1'); hi.className='hubhi'; hi.textContent='Welcome back'; b.appendChild(hi);
-    b.appendChild(hubCard('','THE '+todayStr().slice(0,4)+' SEASON','Your events','Everything is on the Calendar.','Open the Calendar',function(){ show('home'); }));
+    b.appendChild(hubCard('','THE '+seasonNow()+' SEASON','Your events','Everything is on the Calendar.','Open the Calendar',function(){ show('home'); }));
   }
 }
 function renderHubIn(){
@@ -10934,7 +10938,7 @@ function renderHubIn(){
    has, hidden events counted but not listed. This season is the year of the
    event's date. The main distance is two miles, the one the season is run at. */
 var SEA_DIV='F', RUN_DIV='F', MAIN_D=3219;
-function seasonYear(){ return (VIEW && VPAGE) ? String(VPAGE.season_year) : todayStr().slice(0,4); }
+function seasonYear(){ return (VIEW && VPAGE) ? String(VPAGE.season_year) : seasonNow(); }
 function seasonEvents(){
   var y=seasonYear();
   return SEASON.meets.filter(function(m){
@@ -11558,7 +11562,7 @@ function runnerRaces(r){
    Remaining as a pace per mile. Times show to the second, cut like every time
    in the app, and Split is the last number shown less the first, so the
    line adds up as read: + slower, \u2212 faster, even at no gap. Only when the
-   first piece is mile 1. 5.00 compared exact times, so Rose's 7:35 then
+   first piece is mile 1. 5.00 compared exact times, so a 7:35 then
    7:38/mi read +0:03 while the gap shown was 0:04 after rounding. */
 function splitPieces(segs){
   return (segs||[]).map(function(sg,i,all){
@@ -12544,6 +12548,8 @@ function csDraw(){
      '<input type="checkbox" class="sw" id="csApp"'+(CS.app!==false ? ' checked' : '')+(CS.app===null ? ' disabled' : '')+'></label>';
   h+='<label class="trow"><span class="tt"><span class="tn">On the banquet page</span><span class="th">The ribbon on each runner’s page for parents with the link, while the link is on.</span></span>'+
      '<input type="checkbox" class="sw" id="csLink"'+(CS.on ? ' checked' : '')+'></label>';
+  /* 5.72: 0053 sends the link first names and last initials only */
+  h+='<p class="hint" id="csShort">The banquet page shows first names and last initials. For a full-name certificate, sign in and open it from the runner\u2019s page.</p>';
   h+='<p class="hsect">MESSAGE</p>';
   h+='<div class="field"><label for="csMsg">Certificate message</label><textarea id="csMsg" maxlength="300" spellcheck="true">'+esc(CS.msg)+'</textarea></div>';
   h+='<div class="hint">Up to 300 characters, signed '+(CS.sig ? '“'+esc(CS.sig)+'”, the banquet page’s signature.' : 'with the banquet page’s signature.')+'</div>';
