@@ -2066,7 +2066,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.72';
+var BUILD='v5.73';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -3035,9 +3035,10 @@ function todayStr(){
   var d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-/* 5.72: a season starts on 1 July. From January to June it is still last
-   fall's, so its runner pages, certificates and banquet page stay in reach. */
-function seasonNow(){ var t=todayStr(); return String(+t.slice(0,4)-(t.slice(5,7)<'07' ? 1 : 0)); }
+/* 5.73: a season starts on 1 June, when summer practice does. From January
+   to May it is still last fall's, so its runner pages, certificates and
+   banquet page stay in reach. */
+function seasonNow(){ var t=todayStr(); return String(+t.slice(0,4)-(t.slice(5,7)<'06' ? 1 : 0)); }
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fmtDate(iso,withYear){
   if(!iso) return '';
