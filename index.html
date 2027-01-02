@@ -1384,6 +1384,65 @@ html,body{background:#050C1C}
 .dwrow button[aria-pressed=true]{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
 .dwrow button:disabled{opacity:.4}
 .dwsmall{flex:0 0 auto;font-size:13px;color:var(--ink-soft);padding:8px 4px 0;margin:0}
+
+/* ---------- 5.74: seasons ---------- */
+/* ---------- 5.76: one header on every tab of your own app ----------
+   body.mine is the app (and a look back). The parents' link has no .mine, so
+   its header is the one it had: capitals in the middle, the year on the right. */
+.hcol{display:contents}
+.homebar .wordmark{text-transform:uppercase}
+.av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#C8102E;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px 'Saira',system-ui,sans-serif;letter-spacing:.03em;padding:0}
+.av.blank{background:var(--chalk);color:var(--ink)}
+.av svg{width:22px;height:22px}
+.mebtn{display:none}
+body.mine .mebtn{display:flex}
+body.mine .homebar,body.mine .hubbar{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+body.mine .homebar .mark,body.mine .hubbar .mark{margin-right:2px}
+body.mine .hubbar .hubbrand{flex:1 1 auto;gap:10px;min-width:0}
+body.mine .hcol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1 1 auto;min-width:0}
+body.mine .hcol:has(.season.pick){cursor:pointer}
+body.mine .homebar .wordmark,body.mine .hubbar .hubteam{position:static;transform:none;pointer-events:auto;text-transform:none;font-size:21px;letter-spacing:.02em;line-height:1.1;
+  white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+body.mine .hcol .season{font-size:13px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;line-height:1.1;padding:2px 0}
+body.mine .hcol .season::after{content:' season';white-space:pre}
+body.mine .hcol .season.pick::after{content:' season \25BE'}
+body.mine .hcol .season:empty{display:none}
+body.mine.helper .mebtn{display:none}
+.prow{gap:14px}
+.prow .av{width:58px;height:58px;font-size:20px}
+.pwho{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;text-align:left}
+.prow .pwho .sn{font-size:20px;font-weight:600;flex:none;overflow-wrap:anywhere}
+.prow .pwho .ss{font-size:14px;text-align:left;flex:none;max-width:none;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* the long title: Back keeps its own width on a small phone */
+#settings .bar.nav{grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr)}
+.pedit{flex:0 0 auto;color:var(--tape);font-weight:600;font-size:14px}
+.pout{display:block;width:100%;padding:18px;color:var(--tape);font-weight:600;font-size:16px;text-align:center}
+.pout[hidden]{display:none}
+@media (max-width:340px){body.mine .homebar .mark,body.mine .hubbar .mark{height:20px}body.mine .homebar .wordmark,body.mine .hubbar .hubteam{font-size:17px}.av{width:38px;height:38px}}
+.seopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;color:var(--ink)}
+.seopt b{display:block;font-size:21px}.seopt span span{display:block;font-size:14px;color:var(--ink-soft)}
+.seopt i{font-style:normal;color:var(--tape);font-size:18px}.seopt.on{border-color:var(--tape)}
+.seedit{display:block;width:100%;padding:12px;color:var(--ink-soft);font-size:15px;text-decoration:underline}
+.lookbar{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;background:#3A2A12;color:#FFE3A3;border-bottom:1px solid #8A6A2A;font-size:14px}
+.lookbar button{flex:none;border:1px solid #FFE3A3;color:#FFE3A3;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+body.look .vtop{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.look .vtop button[data-tab=vhome]{display:none}
+.su-ban{background:#3A2A12;color:#FFE3A3;border:1px solid #8A6A2A;border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.4;margin-bottom:14px}
+.su-ok{color:#8BE3A8;font-weight:600;margin-bottom:12px}.su-bad{color:var(--danger);font-weight:600;margin-bottom:12px;line-height:1.4}
+.su-h{text-align:center;font-size:23px;margin:22px 0 18px}
+.su-ghost{display:block;width:100%;min-height:50px;border:1px solid var(--rule);border-radius:10px;color:var(--ink);font-size:16px;font-weight:600;margin-top:12px}
+.su-note{text-align:center;font-size:14px;color:var(--ink-soft);line-height:1.45;margin:10px 4px 6px}.su-note.left{text-align:left;margin:0 0 4px}
+.su-sum{font-size:14px;color:var(--ink-soft);line-height:1.45;margin-bottom:4px}
+.su-ln{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 2px;border-bottom:1px solid var(--rule);font-size:16px;color:var(--ink);text-align:left}
+.su-ln span:first-child{min-width:0;overflow-wrap:anywhere}.su-ln span:last-child{flex:none;color:var(--ink-soft);font-size:14px}
+.su-keep[aria-pressed=true] span:last-child{color:var(--tape);font-weight:600}
+.su-more{display:block;padding:13px 2px;color:var(--tape);font-size:14px;font-weight:600}
+.su-chk{border:1px solid #8A6A2A;background:rgba(138,106,42,.14);border-radius:14px;padding:13px;margin:10px 0}
+.su-chk b{display:block;font-size:17px}.su-chk>span{display:block;font-size:14px;color:var(--ink-soft);margin:3px 0 10px;line-height:1.4}
+.su-chk div,.su-seg{display:flex;gap:8px}
+.su-chk button,.su-seg button{flex:1;min-width:0;min-height:44px;border:1px solid var(--rule);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;background:var(--field)}
+.su-seg button[aria-pressed=true]{border-color:var(--tape);color:var(--tape)}
+.su-lab{font-size:13px;color:var(--ink-soft);margin:16px 0 6px}
 </style>
 </head>
 <body>
@@ -1404,8 +1463,8 @@ html,body{background:#050C1C}
 <section class="screen" id="season">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">SEASON</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Season</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season" aria-current="page">Season</button></nav>
   <div class="seg2"><button type="button" id="seaG" aria-pressed="true">Girls</button><button type="button" id="seaB" aria-pressed="false">Boys</button></div>
@@ -1421,8 +1480,8 @@ html,body{background:#050C1C}
 <section class="screen" id="runners">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">RUNNERS</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Runners</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners" aria-current="page">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="seg2"><button type="button" id="runG" aria-pressed="true">Girls</button><button type="button" id="runB" aria-pressed="false">Boys</button></div>
@@ -1458,8 +1517,8 @@ html,body{background:#050C1C}
 <section class="screen" id="vhome">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">HOME</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Home</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome" aria-current="page">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="scroll" id="vhomeBody"></div>
@@ -1482,11 +1541,19 @@ html,body{background:#050C1C}
 </section>
 
 <!-- HOME -->
+<!-- SET UP A SEASON (5.74): the roster for this season or the next -->
+<section class="screen" id="setup">
+  <div class="bar nav"><button class="linkbtn back" id="suBack"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Runners</span></button><h1 class="navmid nt" id="suTitle">Set up</h1><span></span></div>
+  <div class="scroll pad" id="suBody"></div>
+  <div class="foot" id="suFoot" hidden></div>
+  <input type="file" id="suFile" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden>
+</section>
+
 <!-- HOME (5.63): the coach's first screen -->
 <section class="screen" id="hub">
   <div class="bar hubbar">
-    <div class="hubbrand"><svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><span class="hubteam" id="hubTeam">Peachtree MS</span></div>
-    <button type="button" class="linkbtn icon" id="hubSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.4"/><line x1="4" y1="12.5" x2="20" y2="12.5"/><circle cx="9" cy="12.5" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="16" cy="18" r="2.4"/></svg></button>
+    <div class="hubbrand"><svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><div class="hcol"><span class="hubteam" id="hubTeam">Peachtree MS</span><span class="season" id="hubYear"></span></div></div>
+    <button type="button" class="av mebtn" id="hubSet" aria-label="Profile and settings"></button>
   </div>
   <div class="scroll pad" id="hubBody"></div>
   <nav class="tabbar" aria-label="Sections">
@@ -1501,8 +1568,8 @@ html,body{background:#050C1C}
 <section class="screen on" id="home">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">CALENDAR</span>
-    <span class="season" id="seasonLabel"></span>
+    <div class="hcol"><span class="wordmark">Calendar</span><span class="season" id="seasonLabel"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home" aria-current="page">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="scroll pad" id="homeBody"></div>
@@ -1703,9 +1770,9 @@ html,body{background:#050C1C}
 
 <!-- SETTINGS -->
 <section class="screen" id="settings">
-  <div class="bar nav"><button class="linkbtn back" id="setBack"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Home</span></button><h1 class="navmid nt">Settings</h1><span aria-hidden="true"></span></div>
+  <div class="bar nav"><button class="linkbtn back" id="setBack"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Home</span></button><h1 class="navmid nt">Profile &amp; settings</h1><span aria-hidden="true"></span></div>
   <div class="scroll pad">
-    <button class="srow" id="setAccount"><span class="sn">Account</span><span class="ss" id="subAccount"></span><span class="chev">&#8250;</span></button>
+    <button class="srow prow" id="setAccount"><span class="av" id="meBig" aria-hidden="true"></span><span class="pwho"><span class="sn" id="meName"></span><span class="ss" id="subAccount"></span></span><span class="pedit" id="meEdit">Edit</span></button>
     <button class="srow" id="setResults"><span class="sn">Results display</span><span class="ss"></span><span class="chev">&#8250;</span></button>
     <button class="srow" id="setEnd"><span class="sn">End of season</span><span class="ss" id="subEnd"></span><span class="chev">&#8250;</span></button>
     <button class="srow" id="setBackup"><span class="sn">Backup and restore</span><span class="ss" id="subBackup"></span><span class="chev">&#8250;</span></button>
@@ -1718,6 +1785,7 @@ html,body{background:#050C1C}
       <div id="hiddenList"></div>
       <div class="hint" id="hiddenMsg"></div>
     </div>
+    <button type="button" class="pout" id="setSignOut" hidden>Sign out</button>
   </div>
   <nav class="tabbar" aria-label="Sections">
     <button type="button" data-tab="hub" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg><span>Home</span></button>
@@ -1736,14 +1804,14 @@ html,body{background:#050C1C}
 
 <!-- ACCOUNT -->
 <section class="screen" id="account">
-  <div class="bar nav"><button class="linkbtn back" id="acctDone"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Settings</span><span class="bh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h4v-5.5h3V20h4V9.5"/></svg></span></button><h1 class="navmid nt">Account</h1><span aria-hidden="true"></span></div>
+  <div class="bar nav"><button class="linkbtn back" id="acctDone"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Settings</span><span class="bh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h4v-5.5h3V20h4V9.5"/></svg></span></button><h1 class="navmid nt" id="acctTitle">Account</h1><span aria-hidden="true"></span></div>
   <div class="scroll pad">
-    <p class="lede">Sign in with the email your team added. That loads the roster and season, and shares what you time with the other phones. If you lose signal at a meet, timing keeps working and results send once you&rsquo;re back.</p>
+    <p class="lede" id="acctLede">Sign in with the email your team added. That loads the roster and season, and shares what you time with the other phones. If you lose signal at a meet, timing keeps working and results send once you&rsquo;re back.</p>
     <div class="acct" id="acctState"></div>
     <div class="btnrow" style="margin-top:14px"><button type="button" id="acctBtn">Sign in</button></div>
     <div class="field" id="acctNameField" style="margin-top:26px;display:none">
       <label for="acctName">Your name</label>
-      <input type="text" id="acctName" maxlength="40" autocomplete="name" placeholder="How Home greets you">
+      <input type="text" id="acctName" maxlength="40" autocomplete="name" placeholder="First and last name">
       <div class="btnrow" style="margin-top:10px"><button type="button" id="acctNameSave">Save name</button></div>
       <div class="hint" id="acctNameMsg"></div>
     </div>
@@ -2036,6 +2104,11 @@ html,body{background:#050C1C}
   </div>
 </div>
 
+<!-- 5.74: the year on a tab screen opens this -->
+<div class="sheet" id="seasons"><div class="sheet-in">
+  <div class="bar"><h1>Season</h1><button type="button" class="linkbtn" id="seClose">Close</button></div>
+  <div class="scroll pad" id="seList"></div>
+</div></div>
 <div class="sheet" id="sheet">
   <div class="sheet-in">
     <div class="bar"><h1 id="sheetTitle">Place</h1><button class="linkbtn" id="sheetClose">Close</button></div>
@@ -2058,15 +2131,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    script then lands in memory, so a coach's own season in the same browser is
    never read or touched. */
 var VIEW=(function(){ var m=/[?&]view=([0-9a-f]{32})(?:&|#|$)/.exec(location.search); return m ? m[1] : null; })();
+/* 5.74: ?season=2026 is a coach looking back: the viewer's read-only screens,
+   filled from the coach's own sign-in. VIEW is set too, so nothing is written
+   to the database. A few things the phone already knows are read from it, and
+   only the sign-in is written back, so a refreshed token is never lost. */
+var LOOK=(function(){ var m=/[?&]season=(20\d\d)(?:&|#|$)/.exec(location.search); return (!VIEW && m) ? m[1] : null; })();
+if(LOOK) VIEW='look';
 var localStorage=VIEW ? (function(){
-  var d={};
-  return {getItem:function(k){ return Object.prototype.hasOwnProperty.call(d,k) ? d[k] : null; },
-    setItem:function(k,v){ d[k]=String(v); }, removeItem:function(k){ delete d[k]; },
+  var d={}, real=LOOK ? window.localStorage : null, AK='chute.auth.v1';
+  var READ={'chute.auth.v1':1,'chute.hub.v1':1,'chute.head.v1':1,'chute.team.v1':1,'chute.team.digits.v1':1};
+  return {getItem:function(k){ if(Object.prototype.hasOwnProperty.call(d,k)) return d[k]; return (real && READ[k]) ? real.getItem(k) : null; },
+    setItem:function(k,v){ if(real && k===AK) real.setItem(k,v); else d[k]=String(v); },
+    removeItem:function(k){ if(real && k===AK) real.removeItem(k); else delete d[k]; },
     clear:function(){ d={}; }, key:function(i){ return Object.keys(d)[i]||null; },
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.73';
+var BUILD='v5.77';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2378,7 +2459,7 @@ var HOW=[
   'The Chute grew out of my first season as an assistant coach on my daughter\u2019s middle school cross country team. One challenge was obvious right away: tracking individual performance in a meaningful way, without pen, paper, and hours of reconciling handwritten lists.',
   'The Chute puts timing and naming on your phone. One coach can run an event alone, or several can split the job. Every event ends with a clean performance report, and the season ends with a record worth keeping.']},
  {t:'Home', p:[
-  '<b>Home</b> greets you and shows the one thing that matters right now: today\u2019s event on race day, in red; the next event between meets; how the season went once it\u2019s over. Tap the card to go there. Under it, the latest result. Your name for the greeting is in <b>Settings &gt; Account</b>.']},
+  '<b>Home</b> greets you and shows the one thing that matters right now: today\u2019s event on race day, in red; the next event between meets; how the season went once it\u2019s over. Tap the card to go there. Under it, the latest result. To change your name, tap your initials, then Edit.']},
  {t:'Events', p:[
   'Everything starts with an event, added with the + in the middle of the bar at the bottom. Tap it and pick <b>New meet</b> or <b>New time trial</b>; the kind is chosen once, when the event is created.',
   '<b>A meet</b> holds a girls race and a boys race, each with its own clock and its own results, and is scored.',
@@ -2450,7 +2531,8 @@ var HOW=[
   'Distances never mix: an 800 only competes with other 800s, and a track mile isn\u2019t a 1600. Time trials count; test events never do. Only results saved to the database count, so every phone shows the same records.',
   'Records show on results as <b>PR \u22120:07.0</b>, the time taken off, and as (PR) in Share Text. They can be turned off in <b>Settings &gt; Results display</b>. The CSV always includes them.']},
  {t:'Season and Runners', p:[
-  'The bar along the bottom has <b>Home</b>, <b>Calendar</b>, <b>Runners</b> and <b>Season</b>, with + in the middle for a new event. <b>Settings</b> is the sliders button at the top right of Home. The bar isn\u2019t there while you time, name or take splits, so a thumb can\u2019t leave a race by accident.',
+  'The bar along the bottom has <b>Home</b>, <b>Calendar</b>, <b>Runners</b> and <b>Season</b>, with + in the middle for a new event. Your initials, top right, open <b>Profile &amp; settings</b>. The bar isn\u2019t there while you time, name or take splits, so a thumb can\u2019t leave a race by accident.',
+  'Tap the season under the title to look back at an old one. A team admin can also set up next season there.',
   '<b>Season</b> is how the season is going, for the girls or the boys. Across the top, the meets we\u2019ve been scored in, our best finish, and our record against other schools. <b>Charts</b> swipe left and right: our top 7\u2019s race times, the same as pace per mile so different distances compare, their place on the team race by race (leaving out a race most of the top 7 sat out), how many of ours set a PR at each race, who\u2019s improved most this season, and our team score at each meet. An event with <b>Show on Season charts</b> off shows on none of them. <b>Head to head</b> lists every school we\u2019ve raced once their places are in <b>Meet scores</b>. Under that, the meets themselves; tap one for its Results.',
   '<b>Runners</b> ranks the team by season best at 2 miles, with how many races each has run. Like records, it counts real events the database has, hidden events included.',
   'Tap a runner for their season: their best at each distance, how much they\u2019ve dropped at 2 miles, and every race with their place on the team, overall, and each mile where a splitter was out.',
@@ -2647,7 +2729,9 @@ function show(id){
   /* A sheet is always about the screen that opened it. */
   closeSheet();
   /* 5.02: the viewer has its four tabs, the runner page, Results and Meet scores. */
-  if(VIEW && VIEW_IDS.indexOf(id)<0) id='vhome';
+  if(VIEW && VIEW_IDS.indexOf(id)<0) id=LOOK ? 'home' : 'vhome';
+  if(LOOK && id==='vhome') id='home';
+  closeSeasons();
   /* 5.64: a helper names runners and nothing else. */
   if(!VIEW && helperNow() && !helperOk(id)) id='hub';
   if(VIEW) vCount(VSCREEN[id]);
@@ -2669,12 +2753,13 @@ function show(id){
   if(id==='season') renderSeason();
   if(id==='runners') renderRunners();
   if(id==='runner'){ markRunnerTab(); renderRunner(); }
-  if(S && ['hub','rosterEdit','home','meet','backup','signin','settings','account','endseason','certset','banquet','about','resPrefs','howto','season','runners','runner'].indexOf(id)<0 && id!=='split' && id!=='mscore' && id!=='offload' && id!=='clockchk' && id!=='replay' && id!=='draw') { S.screen=id; save(); }
+  if(S && ['hub','rosterEdit','home','meet','backup','signin','settings','account','endseason','certset','banquet','about','resPrefs','howto','season','runners','runner','setup'].indexOf(id)<0 && id!=='split' && id!=='mscore' && id!=='offload' && id!=='clockchk' && id!=='replay' && id!=='draw') { S.screen=id; save(); }
   if(id==='vhome') renderVHome();
   if(id==='hub'){ renderHub(); hintRoster(); if(Date.now()-lastPull>HOME_PULL_MS){ lastPull=0; setTimeout(pollTick,0); } }
   if(id==='banquet') renderBanquet();
   if(id==='endseason') renderEndSeason();
   if(id==='certset') renderCertSet();
+  if(id==='setup') renderSetup();
   if(id==='home' && VIEW) renderHome();
   else if(id==='home'){
     renderHome(); hintRoster();
@@ -3763,7 +3848,7 @@ function sessionFrom(j,email){
    just ok:false with offline:true, so no failure path can reach a tap. */
 function sbFetch(path,opts){
   opts=opts||{};
-  if(VIEW) return Promise.resolve(viewRest(path,opts));
+  if(VIEW && !(LOOK && path.indexOf('/auth/v1/token?grant_type=refresh_token')===0)) return Promise.resolve(viewRest(path,opts));
   var h={'apikey':SB_KEY,'Accept':'application/json'};
   if(opts.body) h['Content-Type']='application/json';
   if(opts.prefer) h['Prefer']=opts.prefer;
@@ -4690,6 +4775,7 @@ function firstStale(){
   return hit;
 }
 function pollTick(){
+  if(VIEW) return;
   if(pollBusy || !signedIn() || navigator.onLine===false || document.hidden) return;
   pushCourses();
   var r=currentRace();
@@ -4751,6 +4837,7 @@ function pollTick(){
 }
 
 function syncTick(){
+  if(VIEW) return;
   if(syncBusy) return;
   var w=syncWork(null), pend=pendingAthletes(), dq=pendingDnf(), sq=pendingSplits(), mq=pendingSchools();
   if((!w.total && !pend.length && !dq.length && !sq.length && !mq.length) || !signedIn() || navigator.onLine===false){ renderSyncViews(); return; }
@@ -6443,6 +6530,12 @@ function mergeImport(d){
 }
 
 function renderAccount(){
+  /* 5.77: from your profile this is only your email and name; Sign out is on
+     Profile & settings. A helper has no profile screen, so keeps it here. */
+  var mine=signedIn() && !AUTH.anon && !helperNow();
+  $('acctTitle').textContent = mine ? 'Edit profile' : 'Account';
+  $('acctLede').style.display = mine ? 'none' : '';
+  $('acctBtn').parentNode.style.display = mine ? 'none' : '';
   $('acctNameField').style.display = signedIn() ? '' : 'none';
   if(signedIn()){ $('acctName').value=myName(); nameMsg('',false); }
   if(signedIn()){
@@ -6454,7 +6547,7 @@ function renderAccount(){
   }
 }
 function renderSettings(){
-  $('subAccount').textContent = signedIn() ? (authEmail() || 'Helper') : 'Not signed in';
+  renderWho();
   var g=parseList(txt(RKEY_G),'F').length, b=parseList(txt(RKEY_B),'M').length;
   $('subRoster').textContent = (g+b) ? (g+b)+' runners' : 'Not loaded';
   var st=seasonStats();
@@ -6801,9 +6894,11 @@ function renderHome(){
   b.innerHTML='';
   var ub=VIEW ? null : updateBanner(); if(ub) b.appendChild(ub);
   var today=todayStr(), ms=meetsSorted();
-  $('seasonLabel').textContent=seasonNow();
+  /* 5.74: an earlier season is a tap on the year, look-only */
+  if(!VIEW) ms=ms.filter(function(m){ return (m.date||'').slice(0,4)>=seasonNow(); });
+  $('seasonLabel').textContent=seasonYear();
 
-  if(!ms.length){ if(VIEW) b.innerHTML='<p class="hint">No results yet this season.</p>'; else b.appendChild(emptyState()); return; }
+  if(!ms.length){ if(VIEW) b.innerHTML='<p class="hint">'+esc(LOOK ? lookNote() : 'No results yet this season.')+'</p>'; else b.appendChild(emptyState()); return; }
   if(openByHand && openMeet && !findMeet(openMeet)){ openMeet=null; openByHand=false; }
   if(!openByHand){
     openMeet=null;
@@ -9818,7 +9913,10 @@ var RKEY_A='chute.roster.aid.v1';
    it empty. */
 var PKEY='chute.prior.v1';
 function priorBests(){
-  try{ var l=JSON.parse(localStorage.getItem(PKEY)||'[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; }
+  /* 5.74: only seasons before the one on screen; setting up next season files
+     this one's bests while it is still showing */
+  try{ var l=JSON.parse(localStorage.getItem(PKEY)||'[]'), y=+seasonYear();
+    return Array.isArray(l) ? l.filter(function(p){ return p && +p.season_year<y; }) : []; }catch(e){ return []; }
 }
 function pullPrior(){
   return sbFetch('/rest/v1/prior_bests?select=athlete_id,season_year,distance_m,best_ms,meet_name,meet_date',{auth:true}).then(function(res){
@@ -10376,6 +10474,7 @@ document.addEventListener('keydown',function(e){
   // app being swiped away between races.
   var SPLASH_QUIET_MIN=30;
   var el=$('splash'); if(!el) return;
+  if(LOOK){ el.remove(); return; }
   var last=0;
   var st=VIEW ? window.localStorage : localStorage, sk=VIEW ? 'chute.vsplash.at' : 'chute.splash.at';
   try{ last=parseInt(st.getItem(sk)||'0',10)||0; }catch(e){}
@@ -10495,7 +10594,7 @@ function renderHubOther(b,mode){
   var hi=document.createElement('h1'); hi.className='hubhi';
   if(mode==='noteam'){
     $('hubTeam').textContent='The Chute';
-    hi.textContent='Welcome'+(myName() ? ', '+myName() : ''); b.appendChild(hi);
+    hi.textContent='Welcome'+(myName() ? ', '+greetName(myName()) : ''); b.appendChild(hi);
     b.appendChild(hubCard('','NOT ON A TEAM YET','Ask your head coach to add you.',
       authEmail() ? 'You’re signed in as '+authEmail()+'.' : '', 'Have a helper code?', function(){ openHelp(''); }));
     return;
@@ -10747,8 +10846,14 @@ var CV_SVG='<svg class="cv" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 
    bar sits on those four screens and nowhere else. Results and the event form
    go back to the tab they were opened from. */
 function fillYears(){
-  var y=seasonYear(), l=document.querySelectorAll('.homebar .season');
-  for(var i=0;i<l.length;i++) l[i].textContent=y;
+  fillMe();
+  var y=seasonYear(), l=document.querySelectorAll('.homebar .season,.hubbar .season'), pick=canPickSeason();
+  for(var i=0;i<l.length;i++){
+    l[i].textContent=y;
+    l[i].classList.toggle('pick',pick);   /* 5.74: a coach can change season */
+    if(pick){ l[i].setAttribute('role','button'); l[i].setAttribute('aria-label','Season '+y+'. Change season'); }
+    else { l[i].removeAttribute('role'); l[i].removeAttribute('aria-label'); }
+  }
 }
 /* 5.05: the parent's tabs along the top. Four places, nothing else. */
 (function(){
@@ -10802,9 +10907,58 @@ function pullHub(){
     if(rs[0] && rs[0].ok && Array.isArray(rs[0].data) && rs[0].data[0] && rs[0].data[0].name) h.team=rs[0].data[0].name;
     /* A database without 0046 answers with an error: keep what we have. */
     if(rs[1] && rs[1].ok && Array.isArray(rs[1].data)){ h.uid=me; h.name=rs[1].data[0] ? rs[1].data[0].display_name : ''; }
-    if(JSON.stringify(h)!==was){ hubKeep(h); markHelper(); if(onScreen('hub')) renderHub(); if(onScreen('home')) renderHome(); }
+    if(JSON.stringify(h)!==was){ hubKeep(h); markHelper(); fillYears(); if(onScreen('hub')) renderHub(); if(onScreen('home')) renderHome(); if(onScreen('settings')) renderSettings(); }
     return true;
   }, function(){ return false; });
+}
+/* ---------- 5.76: you, top right on every tab ----------
+   Initials from the saved name, a person until there is one. It opens Profile
+   & settings, and Back goes to the tab it was opened from. */
+var setFrom='hub';
+function isTitle(w){ return /^(coach|mr\.?|mrs\.?|ms\.?|dr\.?)$/i.test(w); }
+function nameWords(n){ return String(n||'').trim().split(/\s+/).filter(Boolean); }
+/* a first and last name is greeted by the first; "Coach Lastname" stays whole */
+function greetName(n){ var w=nameWords(n); return (w.length>1 && !isTitle(w[0])) ? w[0] : w.join(' '); }
+function initialsOf(n){
+  var w=nameWords(n);
+  if(w.length>1 && isTitle(w[0])) w=w.slice(1);
+  while(w.length>1 && /^(jr|sr|ii|iii|iv)\.?$/i.test(w[w.length-1])) w=w.slice(0,-1);
+  if(!w.length) return '';
+  return (w[0].charAt(0)+(w.length>1 ? w[w.length-1].charAt(0) : '')).toUpperCase();
+}
+function personSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.6 4.2-5 7.5-5s6 1.4 7.5 5"/></svg>'; }
+function fillMe(){
+  var ini='', l=document.querySelectorAll('.av');
+  try{ ini=initialsOf(myName()); }catch(e){}
+  for(var i=0;i<l.length;i++){
+    if(ini){ if(l[i].textContent!==ini) l[i].textContent=ini; }
+    else if(!l[i].querySelector('svg')) l[i].innerHTML=personSvg();
+    l[i].classList.toggle('blank',!ini);
+  }
+}
+function openProfile(){
+  /* looking back is read only: your profile is in this season's app */
+  if(LOOK){ location.assign(location.pathname+'#profile'); return; }
+  var on=document.querySelector('.screen.on'), from=on ? on.id : 'hub';
+  if(['hub','home','runners','season'].indexOf(from)<0) from='hub';
+  setFrom=from;
+  var b=$('setBack'), to=NAV_NAMES[from]||'Back';
+  b.querySelector('.bl').textContent=to;
+  b.setAttribute('aria-label', from==='hub' ? 'Home' : 'Back to '+to);
+  [].forEach.call(document.querySelectorAll('#settings .tabbar button'),function(t){
+    if(t.getAttribute('data-tab')===from) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+  });
+  show('settings');
+}
+/* the top of Profile & settings */
+function renderWho(){
+  var inn=signedIn(), name=myName(), md=inn ? hubMode() : '';
+  $('meName').textContent = !inn ? 'Not signed in' : (name || 'Add your name');
+  $('subAccount').textContent = !inn ? 'Sign in to share with your team'
+    : (md==='noteam' ? 'Not on a team yet' : (IS_HEAD ? 'Admin' : 'Coach')+' \u00b7 '+hubTeamName());
+  $('meEdit').textContent = inn ? 'Edit' : 'Sign in';
+  $('setSignOut').hidden = !inn;
+  fillMe();
 }
 function nameMsg(m,bad){ var e=$('acctNameMsg'); if(!e) return; e.textContent=m; e.style.color=bad?'var(--danger)':''; }
 function saveName(v){
@@ -10820,16 +10974,20 @@ function saveName(v){
     });
   }).then(function(r){
     if(r && r.ok){
-      var h=hubInfo(); h.uid=me; h.name=v; hubKeep(h);
-      nameMsg(v ? 'Saved. Home says Welcome back, '+v+'.' : 'Cleared. Home says Welcome back.',false);
+      var h=hubInfo(); h.uid=me; h.name=v; hubKeep(h); fillMe();
+      nameMsg(v ? 'Saved. Home says Welcome back, '+greetName(v)+'.' : 'Cleared. Home says Welcome back.',false);
       return;
     }
     nameMsg(schemaMiss(r) ? 'Not saved: the database needs an update.' : (r && r.offline ? 'No signal, so nothing changed. Try again.' : 'Could not save. Try again.'),true);
   });
 }
 $('acctNameSave').addEventListener('click',function(){ saveName(String($('acctName').value||'').trim().slice(0,40)); });
-$('hubSet').addEventListener('click',function(){ show('settings'); });
-$('setBack').addEventListener('click',function(){ show('hub'); });
+$('hubSet').addEventListener('click',openProfile);
+[].forEach.call(document.querySelectorAll('.homebar .mebtn'),function(b){ b.addEventListener('click',openProfile); });
+$('setBack').addEventListener('click',function(){ show(setFrom); });
+$('setSignOut').addEventListener('click',function(){
+  armTwoTap(this,'Tap again to sign out',function(){ signOut(); markHelper(); renderSettings(); fillYears(); });
+});
 function hubOpen(m){ openMeet=m.id; openByHand=true; revealOpen=true; show('home'); }
 function hubDays(iso){
   var a=new Date(todayStr()+'T12:00:00'), b=new Date(iso+'T12:00:00');
@@ -10904,8 +11062,9 @@ function renderHubIn(){
   b.innerHTML='';
   var ub=updateBanner(); if(ub) b.appendChild(ub);
   var mode=hubMode(); markHelper();
+  fillYears();   /* the team may only just be known */
   if(mode){ renderHubOther(b,mode); return; }
-  var today=todayStr(), ms=meetsSorted().filter(function(m){ return !m.test; }), name=myName();
+  var today=todayStr(), ms=meetsSorted().filter(function(m){ return !m.test; }), name=greetName(myName());
   var now=ms.filter(function(m){ return m.date===today && (liveNow(m) || !meetFinished(m)); });
   now.sort(function(a,c){ return (liveNow(c)?1:0)-(liveNow(a)?1:0); });
   var next=ms.filter(function(m){ return m.date>today; })[0]||null;
@@ -11498,7 +11657,7 @@ function renderRunners(){
   var b=$('runnersBody'), list=runnersList(RUN_DIV), rank=0;
   b.innerHTML='';
   if(!list.length){ b.innerHTML='<p class="hint">No '+(RUN_DIV==='M'?'boys':'girls')+' on the roster yet.</p>'; }
-  else if(VIEW){ renderVRunners(b,list); return; }
+  else if(VIEW && !LOOK){ renderVRunners(b,list); return; }
   else b.insertAdjacentHTML('beforeend','<p class="hsect">BY SEASON BEST, 2 MILES</p>');
   list.forEach(function(x){
     var el=document.createElement('button'); el.className='srun';
@@ -12177,7 +12336,7 @@ function viewRest(path,opts){
   else if(t==='race_splits') rows=by(VDATA.splits||[],'race_id');
   else if(t==='race_school_places') rows=by(VDATA.schools||[],'race_id');
   else if(t==='roster_season') rows=VDATA.roster;
-  else if(t==='race_nonfinishers') rows=[];
+  else if(t==='race_nonfinishers') rows=by(VDATA.nonfin||[],'race_id');
   else if(t==='prior_bests') rows=VDATA.prior||[];
   else return off;
   return {ok:true, status:200, data:JSON.parse(JSON.stringify(rows||[])), raw:''};
@@ -12188,6 +12347,11 @@ function vLoad(){
     if(!rs[0].ok || !rs[1].ok){ VSTATE='offline'; return false; }
     VPAGE=rs[0].data; VDATA=rs[1].data;
     if(!VPAGE || !VDATA){ VSTATE='off'; return false; }
+    return vFill();
+  });
+}
+/* The season read, turned into what a coach's phone holds (5.74: looking back uses it too). */
+function vFill(){
     /* 5.26: parents see the team's digits. A page from before 0027 has none. */
     if(VPAGE.time_digits===1 || VPAGE.time_digits===2) setDigits(VPAGE.time_digits);
     SEASON={meets:[]};
@@ -12206,7 +12370,6 @@ function vLoad(){
     return Promise.all(all.map(function(r){ return Promise.all([pullSplits(r), pullSchools(r)]); }).concat([pullPrior()])).then(function(){
       relinkAll(); VSTATE='ok'; return true;
     });
-  });
 }
 /* 5.07: Runners for parents. Everyone on the roster, A to Z by last name, two
    to a row, name and grade only: no rank and no time, so the list is the team
@@ -12340,7 +12503,7 @@ function vSend(body){
     headers:{'apikey':SB_KEY,'Content-Type':'application/json'}, body:JSON.stringify(body)});
 }
 function vCount(screen){
-  if(!VIEW || VSTATE!=='ok' || !screen) return;
+  if(!VIEW || LOOK || VSTATE!=='ok' || !screen) return;
   var ph=VCOUNT_OLD ? null : vPhone(), body={p_code:VIEW, p_screen:screen};
   if(ph) body.p_phone=ph;
   try{
@@ -12782,10 +12945,539 @@ function bqShareQr(){
   },'image/png');
 }
 
-if(VIEW) viewerBoot();
+/* ---------- 5.74: seasons ----------
+   The year on Calendar, Runners and Season is a button for a coach. A past
+   season opens look-only: the page reloads as ?season=2026 and draws with the
+   parent viewer's screens, filled from the coach's own sign-in. A team admin
+   can set up this season's roster or the next one's: from a file, from last
+   season moved up a grade, or one runner at a time. Every list is checked on
+   screen before season_setup (0054) saves it, in one go or not at all. */
+function seasonCur(){ return +seasonNow(); }
+function canPickSeason(){ return LOOK ? true : (!VIEW && coachHere() && !helperNow()); }
+/* An authenticated read that goes to the database even while looking back,
+   where sbFetch answers from the season already read. null is no answer. */
+function dbRead(path){
+  return ensureFresh().then(function(ok){
+    if(!ok) return null;
+    return fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Accept':'application/json','Authorization':'Bearer '+AUTH.access_token}})
+      .then(function(r){ return r.ok ? r.json() : null; });
+  }).catch(function(){ return null; });
+}
+
+/* ---- the year sheet ---- */
+var SE_TOKEN=0;
+function closeSeasons(){ SE_TOKEN++; $('seasons').classList.remove('on'); }
+function pastYears(dates){
+  var y={}, cur=seasonCur();
+  dates.forEach(function(d){ var v=+String(d||'').slice(0,4); if(v && v<cur) y[v]=1; });
+  return Object.keys(y).map(Number).sort(function(a,b){ return b-a; });
+}
+function renderSeasons(past){
+  var cur=seasonCur(), view=+seasonYear(), admin=!VIEW && IS_HEAD, busy=!VIEW && timingHere(), h='';
+  function row(y,sub,on,go){
+    return '<button type="button" class="seopt'+(on?' on':'')+'" data-go="'+go+'" data-y="'+y+'"><span><b>'+y+'</b><span>'+esc(sub)+'</span></span>'+
+      (on ? '<i aria-hidden="true">\u2713</i>' : '')+'</button>';
+  }
+  if(admin) h+=row(cur+1,'Next season. Set it up early.',false,'setup');
+  h+=row(cur,'This season',view===cur,'now');
+  if(!busy) past.forEach(function(y){ h+=row(y,'Look back. Nothing can be changed.',view===y,'look'); });
+  else if(past.length) h+='<p class="hint">Finish the race to look back at an earlier season.</p>';
+  if(admin) h+='<button type="button" class="seedit" data-go="setup" data-y="'+cur+'">Change the '+cur+' roster</button>';
+  $('seList').innerHTML=h;
+  var b=$('seList').querySelectorAll('[data-go]');
+  for(var i=0;i<b.length;i++) b[i].addEventListener('click',function(){ seasonGo(this.getAttribute('data-go'),+this.getAttribute('data-y')); });
+}
+function openSeasons(){
+  if(!canPickSeason()) return;
+  var tok=++SE_TOKEN;
+  var known=SEASON.meets.filter(function(m){ return !m.test && !isHidden(m); }).map(function(m){ return m.date; });
+  if(LOOK) known.push(LOOK+'-01-01');
+  renderSeasons(pastYears(known));
+  $('seasons').classList.add('on');
+  dbRead('/rest/v1/meets?select=meet_date&is_test=is.false&meet_date=lt.'+seasonCur()+'-01-01').then(function(rows){
+    if(tok===SE_TOKEN && rows) renderSeasons(pastYears(known.concat(rows.map(function(x){ return x.meet_date; }))));
+  });
+}
+function seasonGo(go,y){
+  closeSeasons();
+  if(go==='setup'){ openSetup(y); return; }
+  if(go==='now'){ if(LOOK) location.assign(location.pathname); return; }
+  if(String(y)===LOOK) return;
+  location.assign(location.pathname+'?season='+y);
+}
+
+/* ---- looking back ---- */
+function lookNote(){
+  return VSTATE==='wait' ? 'Loading the '+LOOK+' season\u2026' :
+    VSTATE==='signin' ? 'Sign in first, then look back.' :
+    VSTATE==='offline' ? 'Couldn\u2019t reach the database. Check your signal and try again.' : 'No results that season.';
+}
+function lookBars(){
+  var cur=seasonCur(), back=(+LOOK<cur) ? 'Back to '+cur : 'Back';
+  VIEW_IDS.forEach(function(id){
+    var bar=document.querySelector('#'+id+' > .bar'); if(!bar || id==='vhome') return;
+    var d=document.createElement('div'); d.className='lookbar';
+    d.innerHTML='<span>'+esc(LOOK)+' season. Look only.</span><button type="button">'+esc(back)+'</button>';
+    d.querySelector('button').addEventListener('click',function(){ location.assign(location.pathname); });
+    bar.parentNode.insertBefore(d,bar.nextSibling);
+  });
+}
+/* The same shape the parent's page is sent, read table by table as the coach. */
+function lookLoad(){
+  var y=LOOK;
+  if(!signedIn()){ VSTATE='signin'; return Promise.resolve(false); }
+  function need(p){ return p.then(function(x){ if(!x) throw new Error('no answer'); return x; }); }
+  var meets, roster, prior, page, races;
+  return Promise.all([
+    need(dbRead('/rest/v1/meets?select=id,name,meet_date,venue,is_test,event_type,timing_mode,split_marks,on_charts,course&is_test=is.false&meet_date=gte.'+y+'-01-01&meet_date=lte.'+y+'-12-31')),
+    need(dbRead('/rest/v1/roster_season?select='+ROSTER_SELECT+'&season_year=eq.'+y+'&active=eq.true&order=division.asc,sort_seed.asc.nullslast')),
+    dbRead('/rest/v1/prior_bests?select=athlete_id,season_year,distance_m,best_ms,meet_name,meet_date&season_year=lt.'+y),
+    dbRead('/rest/v1/viewer_page?select=cert_message,signature,cert_app&season_year=eq.'+y)
+  ]).then(function(a){
+    meets=a[0]; roster=a[1]; prior=a[2]||[]; page=(a[3]&&a[3][0])||{};
+    if(!meets.length) return [];
+    return need(dbRead('/rest/v1/races?select=id,meet_id,division,distance_m,second_distance_m,started_at,ended_at,shift_ms,completed_at&meet_id='+inList(meets.map(function(m){ return m.id; }))));
+  }).then(function(rs){
+    races=rs;
+    return Promise.all(races.map(function(r){
+      var id=r.id;
+      function tag(rows){ (rows||[]).forEach(function(x){ x.race_id=id; }); return rows||[]; }
+      return Promise.all([
+        need(dbRead('/rest/v1/finishes?select=client_id,elapsed_ms,seq,entered,team_id,athlete_id,runner_name,runner_division,distance_m,deleted_at,updated_at&race_id=eq.'+id+'&deleted_at=is.null&order=updated_at.asc')),
+        dbRead('/rest/v1/race_splits?select=id,athlete_id,runner_name,runner_division,split_m,tapped_at,athletes(first_name,last_name,division)&race_id=eq.'+id),
+        dbRead('/rest/v1/race_school_places?select=id,school,places&race_id=eq.'+id),
+        dbRead('/rest/v1/race_nonfinishers?select=id,athlete_id,runner_name,runner_division,status,athletes(first_name,last_name,division)&race_id=eq.'+id)
+      ]).then(function(b){ return b.map(tag); });
+    }));
+  }).then(function(per){
+    var data={meets:meets, races:races, finishes:[], splits:[], schools:[], nonfin:[], roster:roster, prior:prior};
+    per.forEach(function(b){
+      data.finishes=data.finishes.concat(b[0]); data.splits=data.splits.concat(b[1]);
+      data.schools=data.schools.concat(b[2]); data.nonfin=data.nonfin.concat(b[3]);
+    });
+    VDATA=data;
+    VPAGE={season_year:+y, team:hubTeamName(), cert_on:page.cert_app!==false, cert_message:page.cert_message, signature:page.signature, photos:[]};
+    return vFill();
+  }).catch(function(){ VSTATE='offline'; return false; });
+}
+function lookBoot(){
+  document.body.classList.add('viewer','look');
+  loadAuth();
+  SEASON={meets:[]};
+  lastTab='home';
+  VPAGE={season_year:+LOOK, photos:[]};
+  VSTATE='wait';
+  lookBars();
+  show('home');
+  lookLoad().then(function(){
+    fillYears();
+    var on=document.querySelector('.screen.on');
+    if(on) show(on.id);
+  });
+}
+
+/* ---- setting up a roster ---- */
+var SU=null, SU_TOP=8;
+function suOrd(n){ return n+'th'; }
+function openSetup(y){
+  if(VIEW || !IS_HEAD) return;
+  backTo=lastTab||'runners';
+  SU={year:+y, step:'list', loading:true, fail:'', note:'', err:'', hist:[]};
+  show('setup');
+  suLoad();
+}
+function suLoad(){
+  var s=SU;
+  return dbRead('/rest/v1/roster_season?select=athlete_id,first_name,last_name,division,grade,sort_seed,season_year,active&order=season_year.asc,sort_seed.asc.nullslast').then(function(rows){
+    if(SU!==s) return;
+    s.loading=false;
+    if(!rows) s.fail='Couldn\u2019t reach the database. Check your signal and try again.';
+    else { s.fail=''; s.hist=suHistory(rows); }
+    renderSetup();
+  });
+}
+/* Every runner the team has had, with each season's grade. */
+function suHistory(rows){
+  var by={}, out=[];
+  rows.forEach(function(r){
+    var a=by[r.athlete_id];
+    if(!a){ a=by[r.athlete_id]={id:r.athlete_id, first:r.first_name||'', last:r.last_name||'', division:r.division, seasons:{}}; a.name=(a.first+' '+a.last).trim(); out.push(a); }
+    a.seasons[+r.season_year]={grade:r.grade==null?null:+r.grade, sort:r.sort_seed==null?999:+r.sort_seed, active:r.active!==false};
+  });
+  return out;
+}
+function suOn(y){
+  return SU.hist.filter(function(a){ return a.seasons[y] && a.seasons[y].active; })
+    .sort(function(a,b){ return a.division===b.division ? a.seasons[y].sort-b.seasons[y].sort : (a.division==='F'?-1:1); });
+}
+/* The grade a runner should be in season y: what is saved for y, else the last
+   season's moved up by the years between. */
+function suExpect(a,y){
+  var now=a.seasons[y];
+  if(now && now.active && now.grade!=null) return now.grade;
+  var ys=Object.keys(a.seasons).map(Number).filter(function(k){ return k<y; }).sort(function(p,q){ return q-p; });
+  var k=ys[0];
+  return (k && a.seasons[k].grade!=null) ? a.seasons[k].grade+(y-k) : null;
+}
+function suLast(a,y){
+  var ys=Object.keys(a.seasons).map(Number).filter(function(k){ return k<y; }).sort(function(p,q){ return q-p; });
+  return ys.length ? {year:ys[0], grade:a.seasons[ys[0]].grade} : null;
+}
+/* Last season's runners who are still young enough to come back. */
+function suMovingUp(){
+  return suOn(SU.year-1).filter(function(a){ var g=a.seasons[SU.year-1].grade; return g==null || g<SU_TOP; });
+}
+
+/* -- reading a file -- */
+function csvRows(text){
+  text=String(text||'').replace(/^\uFEFF/,'');
+  var first=text.split(/\r?\n/).filter(function(l){ return l.trim(); })[0]||'';
+  var d=first.indexOf('\t')>=0 ? '\t' : (first.indexOf(',')<0 && first.indexOf(';')>=0 ? ';' : ',');
+  var out=[], row=[], cell='', q=false, i, c;
+  for(i=0;i<text.length;i++){
+    c=text.charAt(i);
+    if(q){ if(c==='"'){ if(text.charAt(i+1)==='"'){ cell+='"'; i++; } else q=false; } else cell+=c; }
+    else if(c==='"' && !cell.trim()){ q=true; cell=''; }
+    else if(c===d){ row.push(cell.trim()); cell=''; }
+    else if(c==='\n' || c==='\r'){ if(c==='\r' && text.charAt(i+1)==='\n') i++; row.push(cell.trim()); out.push(row); row=[]; cell=''; }
+    else cell+=c;
+  }
+  if(cell.trim() || row.length){ row.push(cell.trim()); out.push(row); }
+  return out.filter(function(r){ return r.some(function(x){ return x!==''; }); });
+}
+function gradeWord(s){ var m=/^(?:grade\s*)?([5-8])\s*(?:st|nd|rd|th)?(?:\s*grade)?$/i.exec(String(s||'').trim()); return m ? +m[1] : null; }
+function divWord(s){
+  var t=String(s||'').trim().toLowerCase();
+  return /^(f|g|female|girl|girls)$/.test(t) ? 'F' : (/^(m|b|male|boy|boys)$/.test(t) ? 'M' : null);
+}
+var NAME_PART=/^(de|da|del|di|du|la|le|van|von|st\.?)$/i;
+function nameParts(full){
+  var t=String(full||'').replace(/\s+/g,' ').trim();
+  var c=/^([^,]+),\s*(.+)$/.exec(t);
+  if(c && !/^(jr|sr|ii|iii|iv)\.?$/i.test(c[2])) return {first:c[2].trim(), last:c[1].trim()};
+  var w=t.replace(/,/g,'').split(' '), end=w.length-1;
+  if(w.length<2) return {first:t, last:''};
+  if(end>1 && /^(jr|sr|ii|iii|iv)\.?$/i.test(w[end])) end--;
+  while(end>1 && NAME_PART.test(w[end-1])) end--;
+  return {first:w.slice(0,end).join(' '), last:w.slice(end).join(' ')};
+}
+/* name, grade, girl or boy, in any order, with or without a heading row. */
+function fileRows(text){
+  var rows=csvRows(text); if(!rows.length) return [];
+  var head=rows[0], col={name:-1, first:-1, last:-1, grade:-1, div:-1};
+  var isHead=head.some(function(x){ return /name|grade|gender|girl|boy|sex|division|runner|athlete/i.test(x); }) &&
+             !head.some(function(x){ return gradeWord(x)!=null; });
+  var n=0; rows.forEach(function(r){ n=Math.max(n,r.length); });
+  if(isHead){
+    head.forEach(function(h,i){
+      if(/first/i.test(h)) col.first=i;
+      else if(/last|surname/i.test(h)) col.last=i;
+      else if(/grade|^gr\.?$|^yr$/i.test(h)) col.grade=i;
+      else if(/gender|sex|girl|boy|division|^[mg]\s*\/\s*[fb]$/i.test(h)) col.div=i;
+      else if(/name|runner|athlete/i.test(h) && col.name<0) col.name=i;
+    });
+    rows=rows.slice(1);
+  }
+  function most(i,f){ var hit=0, all=0; rows.forEach(function(r){ if(r[i]){ all++; if(f(r[i])!=null) hit++; } }); return all>0 && hit*2>all; }
+  var i, text_=[];
+  for(i=0;i<n;i++){ if(col.grade<0 && i!==col.name && i!==col.first && i!==col.last && most(i,gradeWord)) col.grade=i; }
+  for(i=0;i<n;i++){ if(col.div<0 && i!==col.grade && i!==col.name && i!==col.first && i!==col.last && most(i,divWord)) col.div=i; }
+  if(col.name<0 && col.first<0){
+    for(i=0;i<n;i++) if(i!==col.grade && i!==col.div && i!==col.last && most(i,function(x){ return /[a-z\u00c0-\u024f]/i.test(x) ? 1 : null; })) text_.push(i);
+    if(text_.length>1){ col.first=text_[0]; col.last=text_[1]; } else if(text_.length) col.name=text_[0];
+  }
+  function at(r,k){ return col[k]>=0 ? (r[col[k]]||'') : ''; }
+  return rows.map(function(r){
+    var nm=col.first>=0 ? {first:at(r,'first'), last:at(r,'last')} : nameParts(at(r,'name'));
+    return {first:nm.first.replace(/\s+/g,' ').trim(), last:nm.last.replace(/\s+/g,' ').trim(), grade:gradeWord(at(r,'grade')), division:divWord(at(r,'div'))};
+  }).filter(function(x){ return x.first || x.last; }).map(function(x){ if(!x.first){ x.first=x.last; x.last=''; } return x; });
+}
+
+/* -- matching names -- */
+function nameKey(s){
+  var t=String(s||'');
+  if(t.normalize) t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return t.toLowerCase().replace(/[.'\u2019`]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+}
+function oneOff(a,b){
+  if(a===b) return true;
+  if(Math.abs(a.length-b.length)>1) return false;
+  var i=0; while(i<a.length && i<b.length && a.charAt(i)===b.charAt(i)) i++;
+  if(a.length===b.length) return a.slice(i+1)===b.slice(i+1) ||
+    (a.charAt(i)===b.charAt(i+1) && a.charAt(i+1)===b.charAt(i) && a.slice(i+2)===b.slice(i+2));
+  var l=a.length>b.length ? a : b, s=l===a ? b : a;
+  return l.slice(i+1)===s.slice(i);
+}
+/* Close enough to ask about, never close enough to assume. */
+function nameNear(x,a){
+  if(x.division && a.division!==x.division) return false;
+  var v=nameKey(x.first+' '+x.last).split(' '), w=nameKey(a.name).split(' ');
+  var f=v[0], l=v[v.length-1], g=w[0], m=w[w.length-1];
+  var all=function(p,q){ return p.length>1 && p.every(function(t){ return q.indexOf(t)>=0; }); };
+  if(all(v,w) || all(w,v)) return true;
+  if(l===m) return f.indexOf(g)===0 || g.indexOf(f)===0 || (f.length>=3 && g.length>=3 && f.slice(0,3)===g.slice(0,3)) || (f.length>=3 && oneOff(f,g));
+  return f===g && l.length>=4 && m.length>=4 && oneOff(l,m);
+}
+/* The list to check: each line of the file against every runner the team has had. */
+function suMatch(list){
+  var y=SU.year, used={}, seen={}, out=[];
+  function lastSeason(a){ return Math.max.apply(null,Object.keys(a.seasons).map(Number)); }
+  function newest(l){ return l.sort(function(a,b){ return lastSeason(b)-lastSeason(a); })[0]; }
+  SU.repeats=0;
+  list.forEach(function(x){
+    var k=(x.division||'')+'|'+nameKey(x.first+' '+x.last);
+    if(seen[k]){ SU.repeats++; return; }
+    seen[k]=1;
+    out.push({x:x, match:null, maybe:null, same:null, pick:null, pickDiv:null, off:false});
+  });
+  out.forEach(function(r){
+    var k=nameKey(r.x.first+' '+r.x.last);
+    var c=SU.hist.filter(function(a){ return !used[a.id] && nameKey(a.name)===k && (!r.x.division || a.division===r.x.division); });
+    if(c.length){ r.match=newest(c); used[r.match.id]=1; }
+  });
+  out.forEach(function(r){
+    if(r.match) return;
+    var c=SU.hist.filter(function(a){ return !used[a.id] && lastSeason(a)>=y-2 && nameNear(r.x,a); });
+    if(c.length){ r.maybe=newest(c); used[r.maybe.id]=1; }
+  });
+  return out;
+}
+/* What one line will save, and what it still needs asked. */
+function suLine(r){
+  var y=SU.year, x=r.x, o={ath:null, division:null, grade:null, ask:null, was:null};
+  var name=(x.first+' '+x.last).trim();
+  if(r.maybe && r.same===null){
+    var lm=suLast(r.maybe,y), nm=r.maybe.seasons[y];
+    o.ask={kind:'same', title:name+(x.grade ? ', '+suOrd(x.grade) : ''),
+      text:'Is this '+r.maybe.name+(nm && nm.active ? ', already on '+y+'?' : (lm && lm.grade ? ', '+suOrd(lm.grade)+' in '+lm.year+'?' : '?')),
+      opts:[['same','Same runner'],['new','Someone new']]};
+    return o;
+  }
+  o.ath=r.match || (r.same ? r.maybe : null);
+  if(o.ath){
+    var a=o.ath, exp=suExpect(a,y), last=suLast(a,y);
+    o.division=a.division; o.was=last;
+    o.name=a.name;
+    if(r.pick!=null){ o.grade=r.pick; return o; }
+    o.grade=x.grade!=null ? x.grade : exp;
+    if(x.grade!=null && exp!=null && x.grade!==exp){
+      var why=(a.seasons[y] && a.seasons[y].active) ? 'Saved for '+y+' as '+suOrd(exp)+'.' :
+        (last && last.grade ? suOrd(last.grade)+' in '+last.year+', so '+suOrd(exp)+' was expected.' : suOrd(exp)+' was expected.');
+      o.ask={kind:'grade', title:a.name+', '+suOrd(x.grade), text:why,
+        opts:(exp<=SU_TOP ? [['g'+exp,'Use '+suOrd(exp)]] : [['off','Leave off']]).concat([['g'+x.grade,'Use '+suOrd(x.grade)]])};
+    } else if(o.grade!=null && o.grade>SU_TOP){
+      o.ask={kind:'over', title:a.name, text:(last && last.grade ? suOrd(last.grade)+' in '+last.year+'.' : 'Past 8th grade.')+' Still running?',
+        opts:[['g'+SU_TOP,'Keep in 8th'],['off','Leave off']]};
+    }
+    return o;
+  }
+  o.name=name; o.division=x.division || r.pickDiv; o.grade=r.pick!=null ? r.pick : x.grade;
+  if(!o.division) o.ask={kind:'div', title:name, text:'Girl or boy?', opts:[['dF','Girl'],['dM','Boy']]};
+  else if(o.grade==null) o.ask={kind:'newgrade', title:name, text:'Which grade?', opts:[['g5','5th'],['g6','6th'],['g7','7th'],['g8','8th']]};
+  return o;
+}
+/* Everything the check screen shows, and what Save would send. */
+function suPlan(){
+  var y=SU.year, plan={asks:[], fresh:[], back:[], missing:[], off:[], rows:[], drop:[]}, have={};
+  SU.lines.forEach(function(r,i){
+    var o=suLine(r); o.i=i;
+    if(r.off){ plan.off.push(o); if(o.ath) have[o.ath.id]=1; return; }
+    if(o.ath) have[o.ath.id]=1;
+    if(o.ask){ plan.asks.push(o); if(o.ask.kind==='same') have[r.maybe.id]=1; return; }
+    (o.ath ? plan.back : plan.fresh).push(o);
+    plan.rows.push(o.ath ? {athlete_id:o.ath.id, grade:o.grade} :
+      {first_name:r.x.first, last_name:r.x.last, division:o.division, grade:o.grade});
+  });
+  if(SU.mode==='file'){
+    /* who was expected: the season as saved, else last season's runners */
+    var saved=suOn(y), base=saved.length ? saved : suMovingUp();
+    base.forEach(function(a){
+      if(have[a.id]) return;
+      var keep=!!SU.keep[a.id], g=suExpect(a,y); if(g!=null && g>SU_TOP) g=SU_TOP;
+      plan.missing.push({ath:a, grade:g, keep:keep, saved:saved.length>0});
+      if(keep) plan.rows.push({athlete_id:a.id, grade:g});
+    });
+    plan.off.forEach(function(o){ if(o.ath && o.ath.seasons[y] && o.ath.seasons[y].active) plan.drop.push(o.ath.id); });
+    plan.missing.forEach(function(m){ if(!m.keep && m.saved) plan.drop.push(m.ath.id); });
+  }
+  return plan;
+}
+function suCheck(list,mode,source){
+  SU.mode=mode; SU.source=source||''; SU.keep={}; SU.all=false; SU.err=''; SU.note='';
+  SU.lines=suMatch(list);
+  SU.step='check';
+  renderSetup();
+}
+function suFile(text,name){
+  SU.err='';
+  if(/^PK\u0003\u0004/.test(text)){ SU.err='That is an Excel file. Save it as CSV, then load it again.'; renderSetup(); return; }
+  var l=fileRows(text);
+  if(!l.length){ SU.err='No names found in that file.'; renderSetup(); return; }
+  if(l.length>300){ SU.err='That file has '+l.length+' names. The most is 300.'; renderSetup(); return; }
+  suCheck(l,'file',name);
+}
+function suBringOver(){
+  suCheck(suMovingUp().map(function(a){ return {first:a.first, last:a.last, division:a.division, grade:null}; }),'over','Last season moved up');
+}
+function suAct(i,act){
+  var r=SU.lines[i];
+  if(act==='same') r.same=true;
+  else if(act==='new') r.same=false;
+  else if(act==='off') r.off=true;
+  else if(act==='on') r.off=false;
+  else if(act.charAt(0)==='d') r.pickDiv=act.charAt(1);
+  else if(act.charAt(0)==='g') r.pick=+act.slice(1);
+  renderSetup();
+}
+function suSave(){
+  if(!SU || SU.saving) return;
+  var s=SU, p=suPlan(), y=s.year;
+  if(p.asks.length || !p.rows.length) return;
+  s.saving=true; s.err=''; renderSetup();
+  function done(msg){ if(SU!==s) return; s.saving=false; s.err=msg; renderSetup(); }
+  ensureFresh().then(function(ok){
+    if(!ok) return done('Sign in again from Settings, then save.');
+    return sbFetch('/rest/v1/rpc/season_setup',{method:'POST', auth:true, body:{p_year:y, p_rows:p.rows, p_off:p.drop}}).then(function(res){
+      if(res.offline) return done('No connection. Nothing was saved.');
+      if(res.status===404) return done('The database isn\u2019t ready for this yet. Nothing was saved.');
+      if(!res.ok || !res.data) return done((res.data && res.data.message) || authMessage(res));
+      var d=res.data, one=s.mode==='add';
+      pullPrior();
+      var after=(y===seasonCur()) ? dbRead(rosterPath()).then(function(rows){
+        if(!rows || !rows.length) return;
+        saveAids(mergeAids(rows));
+        if(!namedFinishCount()) writeRoster(rosterLines(rows,'F'),rosterLines(rows,'M'),rows.length);
+      }) : Promise.resolve();
+      return after.then(function(){
+        if(SU!==s) return;
+        s.saving=false; s.step='list'; s.loading=true;
+        s.note=one ? 'Added to '+y+'.' : 'Saved. '+d.saved+' runner'+(d.saved===1?'':'s')+' on '+y+'.';
+        renderSetup();
+        return suLoad();
+      });
+    });
+  }).catch(function(){ done('Something went wrong. Nothing may have been saved.'); });
+}
+
+/* -- the screen -- */
+function suBtn(cls,id,label){ return '<button type="button" class="'+cls+'" id="'+id+'">'+esc(label)+'</button>'; }
+function suRowLine(a,b){ return '<div class="su-ln"><span>'+esc(a)+'</span><span>'+b+'</span></div>'; }
+function suDivGrade(o){ return esc((o.division==='F' ? 'Girl' : 'Boy')+(o.grade ? ' \u00b7 '+suOrd(o.grade) : '')); }
+function renderSetup(){
+  if(!SU) return;
+  var b=$('suBody'), f=$('suFoot'), y=SU.year, cur=seasonCur(), h='', foot='';
+  var saved=(!SU.loading && !SU.fail) ? suOn(y) : [];
+  $('suTitle').textContent=SU.step==='check' ? 'Check the list' : SU.step==='add' ? 'New runner' : (saved.length ? y+' roster' : 'Set up '+y);
+  if(SU.step==='list'){
+    if(y>cur) h+='<p class="su-ban">Setting up '+y+'. The team stays on '+cur+' until 1 June.</p>';
+    if(SU.note) h+='<p class="su-ok">'+esc(SU.note)+'</p>';
+    if(SU.err) h+='<p class="su-bad">'+esc(SU.err)+'</p>';
+    if(SU.loading) h+='<p class="hint">Reading the database\u2026</p>';
+    else if(SU.fail) h+='<p class="hint">'+esc(SU.fail)+'</p>'+suBtn('su-ghost','suRetry','Try again');
+    else if(!saved.length){
+      var up=suMovingUp(), left=suOn(y-1).length-up.length;
+      h+='<h2 class="su-h">Who\u2019s running in '+y+'?</h2>'+suBtn('primary','suLoadFile','Load a CSV file')+
+        '<p class="su-note">One row per runner: name, grade, girl or boy.</p>';
+      if(up.length) h+=suBtn('su-ghost','suOver','Bring over '+up.length+' runner'+(up.length===1?'':'s'))+
+        '<p class="su-note">No file? Your '+(y-1)+' runners move up a grade.'+(left ? ' The '+left+' eighth grader'+(left===1?' is':'s are')+' left off.' : '')+'</p>';
+      h+=suBtn('su-ghost','suAdd','Add a new runner');
+    } else {
+      h+=suBtn('su-ghost','suLoadFile','Load a CSV file')+suBtn('su-ghost','suAdd','Add a new runner');
+      [['F','GIRLS'],['M','BOYS']].forEach(function(g){
+        var l=saved.filter(function(a){ return a.division===g[0]; });
+        if(!l.length) return;
+        h+='<p class="hsect">'+g[1]+' ('+l.length+')</p>'+l.map(function(a){ var gr=a.seasons[y].grade; return suRowLine(a.name, gr ? suOrd(gr) : ''); }).join('');
+      });
+    }
+  } else if(SU.step==='add'){
+    var d=SU.draft;
+    if(SU.err) h+='<p class="su-bad">'+esc(SU.err)+'</p>';
+    h+='<div class="field"><label for="suName">Name</label><input type="text" id="suName" autocomplete="off" autocapitalize="words" value="'+esc(d.name)+'"></div>'+
+      '<p class="su-lab">Grade</p><div class="su-seg">'+[5,6,7,8].map(function(g){ return '<button type="button" data-g="'+g+'" aria-pressed="'+(d.grade===g)+'">'+suOrd(g)+'</button>'; }).join('')+'</div>'+
+      '<p class="su-lab">Girl or boy</p><div class="su-seg">'+[['F','Girl'],['M','Boy']].map(function(g){ return '<button type="button" data-d="'+g[0]+'" aria-pressed="'+(d.div===g[0])+'">'+g[1]+'</button>'; }).join('')+'</div>';
+    foot=suBtn('primary','suAddGo','Check it');
+  } else {
+    var p=suPlan();
+    h+='<p class="su-sum">'+esc((SU.mode==='file' ? SU.source+' \u00b7 '+SU.lines.length+' runner'+(SU.lines.length===1?'':'s')+'. ' : '')+'Nothing is saved yet.')+
+      (SU.repeats ? esc(' '+SU.repeats+' repeated line'+(SU.repeats===1?'':'s')+' skipped.') : '')+'</p>';
+    if(SU.err) h+='<p class="su-bad">'+esc(SU.err)+'</p>';
+    if(p.asks.length){
+      h+='<p class="hsect">CHECK THESE ('+p.asks.length+')</p>'+p.asks.map(function(o){
+        return '<div class="su-chk"><b>'+esc(o.ask.title)+'</b><span>'+esc(o.ask.text)+'</span><div>'+
+          o.ask.opts.map(function(q){ return '<button type="button" data-i="'+o.i+'" data-a="'+q[0]+'">'+esc(q[1])+'</button>'; }).join('')+'</div></div>';
+      }).join('');
+    }
+    if(p.fresh.length) h+='<p class="hsect">NEW ('+p.fresh.length+')</p>'+p.fresh.map(function(o){ return suRowLine(o.name, suDivGrade(o)); }).join('');
+    if(p.back.length){
+      var show_=SU.all ? p.back : p.back.slice(0,3);
+      h+='<p class="hsect">RETURNING ('+p.back.length+')</p>'+show_.map(function(o){
+        var was=o.was && o.was.grade, g=o.grade ? suOrd(o.grade) : '';
+        return suRowLine(o.name, (was && was!==o.grade ? esc(suOrd(was))+' \u2192 ' : '')+esc(g));
+      }).join('');
+      if(p.back.length>show_.length) h+=suBtn('su-more','suAll','Show all '+p.back.length);
+    }
+    if(p.missing.length) h+='<p class="hsect">NOT IN THE FILE ('+p.missing.length+')</p><p class="su-note left">Tap to keep a runner on '+y+'.</p>'+p.missing.map(function(m){
+        return '<button type="button" class="su-ln su-keep" data-k="'+esc(m.ath.id)+'" aria-pressed="'+m.keep+'"><span>'+esc(m.ath.name+(m.grade ? ', '+suOrd(m.grade) : ''))+'</span><span>'+(m.keep ? 'Kept \u2713' : 'Left off')+'</span></button>';
+      }).join('');
+    if(p.off.length) h+='<p class="hsect">LEFT OFF ('+p.off.length+')</p>'+p.off.map(function(o){
+        return '<button type="button" class="su-ln su-keep" data-i="'+o.i+'" data-a="on"><span>'+esc(o.name||'')+'</span><span>Undo</span></button>';
+      }).join('');
+    var n=p.rows.length, na=p.asks.length;
+    foot='<button type="button" class="primary" id="suSaveBtn"'+((na || !n || SU.saving) ? ' disabled' : '')+'>'+
+      esc(SU.saving ? 'Saving\u2026' : na ? 'Check '+na+' name'+(na===1?'':'s')+' to save' : SU.mode==='add' ? 'Add to '+y : 'Save '+y+' roster ('+n+')')+'</button>';
+  }
+  b.innerHTML=h; f.innerHTML=foot; f.hidden=!foot;
+  var on=function(id,fn){ var e=$(id); if(e) e.addEventListener('click',fn); };
+  on('suRetry',function(){ SU.loading=true; SU.fail=''; renderSetup(); suLoad(); });
+  on('suLoadFile',function(){ $('suFile').value=''; $('suFile').click(); });
+  on('suOver',suBringOver);
+  on('suAdd',function(){ SU.step='add'; SU.err=''; SU.note=''; SU.draft={name:'', grade:null, div:null}; renderSetup(); });
+  on('suAll',function(){ SU.all=true; renderSetup(); });
+  on('suSaveBtn',suSave);
+  on('suAddGo',function(){
+    var d=SU.draft; d.name=$('suName').value.replace(/\s+/g,' ').trim();
+    var miss=!d.name ? 'Type the runner\u2019s name.' : !d.grade ? 'Pick a grade.' : !d.div ? 'Pick girl or boy.' : '';
+    if(miss){ SU.err=miss; renderSetup(); return; }
+    var nm=nameParts(d.name);
+    suCheck([{first:nm.first, last:nm.last, grade:d.grade, division:d.div}],'add','');
+  });
+  var nameIn=$('suName'); if(nameIn) nameIn.addEventListener('input',function(){ SU.draft.name=this.value; });
+  [].forEach.call(b.querySelectorAll('.su-seg button'),function(btn){ btn.addEventListener('click',function(){
+    var typed=$('suName'); if(typed) SU.draft.name=typed.value;   /* autofill may not say it typed */
+    if(btn.hasAttribute('data-g')) SU.draft.grade=+btn.getAttribute('data-g'); else SU.draft.div=btn.getAttribute('data-d');
+    renderSetup(); }); });
+  [].forEach.call(b.querySelectorAll('[data-a]'),function(btn){ btn.addEventListener('click',function(){ suAct(+btn.getAttribute('data-i'),btn.getAttribute('data-a')); }); });
+  [].forEach.call(b.querySelectorAll('[data-k]'),function(btn){ btn.addEventListener('click',function(){ var k=btn.getAttribute('data-k'); SU.keep[k]=!SU.keep[k]; renderSetup(); }); });
+}
+$('suBack').addEventListener('click',function(){
+  if(SU && SU.step!=='list' && !SU.saving){ SU.step='list'; SU.err=''; renderSetup(); $('suBody').scrollTop=0; return; }
+  show(backTo);
+});
+$('suFile').addEventListener('change',function(){
+  var file=this.files && this.files[0]; if(!file || !SU) return;
+  var rd=new FileReader();
+  rd.onload=function(){ suFile(String(rd.result||''),file.name); $('suBody').scrollTop=0; };
+  rd.onerror=function(){ SU.err='Couldn\u2019t read that file.'; renderSetup(); };
+  rd.readAsText(file);
+});
+$('seClose').addEventListener('click',closeSeasons);
+$('seasons').addEventListener('click',function(e){ if(e.target===this) closeSeasons(); });
+document.addEventListener('click',function(e){
+  var t=e.target && e.target.closest && e.target.closest('.hcol');
+  if(t && t.querySelector('.season.pick')) openSeasons();
+});
+
+if(!VIEW || LOOK) document.body.classList.add('mine');
+if(LOOK) lookBoot();
+else if(VIEW) viewerBoot();
 /* 5.38: the start's open, a moment after boot so it never sits in front of
    anything the start needs. */
 else setTimeout(function(){ aCount('open'); },AOPEN_WAIT);
+/* 5.76: arriving from a look back by way of the initials */
+if(!VIEW && location.hash==='#profile'){
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  openProfile();
+}
 })();
 </script>
 </body>
