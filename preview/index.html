@@ -1386,14 +1386,39 @@ html,body{background:#050C1C}
 .dwsmall{flex:0 0 auto;font-size:13px;color:var(--ink-soft);padding:8px 4px 0;margin:0}
 
 /* ---------- 5.74: seasons ---------- */
-.homebar .season.pick,.hubright .season.pick{cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:9px 12px;color:var(--ink);font-weight:600}
-.hubright{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-/* 5.75: room for the year on Home. A long team name takes a second line rather than being cut */
-.hubbar .hubright .season.pick{padding:9px 8px;font-size:13px;letter-spacing:.02em}
-.hubbar .hubbrand{gap:8px}
-.hubbar .hubteam{font-size:21px;letter-spacing:.01em;line-height:1.1;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media (max-width:340px){.hubbar .mark{height:20px}.hubbar .hubteam{font-size:16px}.hubbar .hubbrand{gap:6px}}
-.homebar .season.pick::after,.hubright .season.pick::after{content:'\25BE';margin-left:4px;letter-spacing:0}
+/* ---------- 5.76: one header on every tab of your own app ----------
+   body.mine is the app (and a look back). The parents' link has no .mine, so
+   its header is the one it had: capitals in the middle, the year on the right. */
+.hcol{display:contents}
+.homebar .wordmark{text-transform:uppercase}
+.av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#C8102E;color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px 'Saira',system-ui,sans-serif;letter-spacing:.03em;padding:0}
+.av.blank{background:var(--chalk);color:var(--ink)}
+.av svg{width:22px;height:22px}
+.mebtn{display:none}
+body.mine .mebtn{display:flex}
+body.mine .homebar,body.mine .hubbar{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+body.mine .homebar .mark,body.mine .hubbar .mark{margin-right:2px}
+body.mine .hubbar .hubbrand{flex:1 1 auto;gap:10px;min-width:0}
+body.mine .hcol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1 1 auto;min-width:0}
+body.mine .hcol:has(.season.pick){cursor:pointer}
+body.mine .homebar .wordmark,body.mine .hubbar .hubteam{position:static;transform:none;pointer-events:auto;text-transform:none;font-size:21px;letter-spacing:.02em;line-height:1.1;
+  white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+body.mine .hcol .season{font-size:13px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;line-height:1.1;padding:2px 0}
+body.mine .hcol .season::after{content:' season';white-space:pre}
+body.mine .hcol .season.pick::after{content:' season \25BE'}
+body.mine .hcol .season:empty{display:none}
+body.mine.helper .mebtn{display:none}
+.prow{gap:14px}
+.prow .av{width:58px;height:58px;font-size:20px}
+.pwho{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;text-align:left}
+.prow .pwho .sn{font-size:20px;font-weight:600;flex:none;overflow-wrap:anywhere}
+.prow .pwho .ss{font-size:14px;text-align:left;flex:none;max-width:none;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+/* the long title: Back keeps its own width on a small phone */
+#settings .bar.nav{grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr)}
+.pedit{flex:0 0 auto;color:var(--tape);font-weight:600;font-size:14px}
+.pout{display:block;width:100%;padding:18px;color:var(--tape);font-weight:600;font-size:16px;text-align:center}
+.pout[hidden]{display:none}
+@media (max-width:340px){body.mine .homebar .mark,body.mine .hubbar .mark{height:20px}body.mine .homebar .wordmark,body.mine .hubbar .hubteam{font-size:17px}.av{width:38px;height:38px}}
 .seopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;color:var(--ink)}
 .seopt b{display:block;font-size:21px}.seopt span span{display:block;font-size:14px;color:var(--ink-soft)}
 .seopt i{font-style:normal;color:var(--tape);font-size:18px}.seopt.on{border-color:var(--tape)}
@@ -1438,8 +1463,8 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <section class="screen" id="season">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">SEASON</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Season</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season" aria-current="page">Season</button></nav>
   <div class="seg2"><button type="button" id="seaG" aria-pressed="true">Girls</button><button type="button" id="seaB" aria-pressed="false">Boys</button></div>
@@ -1455,8 +1480,8 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <section class="screen" id="runners">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">RUNNERS</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Runners</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners" aria-current="page">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="seg2"><button type="button" id="runG" aria-pressed="true">Girls</button><button type="button" id="runB" aria-pressed="false">Boys</button></div>
@@ -1492,8 +1517,8 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <section class="screen" id="vhome">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">HOME</span>
-    <span class="season"></span>
+    <div class="hcol"><span class="wordmark">Home</span><span class="season"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome" aria-current="page">Home</button><button type="button" data-tab="home">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="scroll" id="vhomeBody"></div>
@@ -1527,8 +1552,8 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <!-- HOME (5.63): the coach's first screen -->
 <section class="screen" id="hub">
   <div class="bar hubbar">
-    <div class="hubbrand"><svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><span class="hubteam" id="hubTeam">Peachtree MS</span></div>
-    <div class="hubright"><span class="season" id="hubYear" hidden></span><button type="button" class="linkbtn icon" id="hubSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.4"/><line x1="4" y1="12.5" x2="20" y2="12.5"/><circle cx="9" cy="12.5" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="16" cy="18" r="2.4"/></svg></button></div>
+    <div class="hubbrand"><svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><div class="hcol"><span class="hubteam" id="hubTeam">Peachtree MS</span><span class="season" id="hubYear"></span></div></div>
+    <button type="button" class="av mebtn" id="hubSet" aria-label="Profile and settings"></button>
   </div>
   <div class="scroll pad" id="hubBody"></div>
   <nav class="tabbar" aria-label="Sections">
@@ -1543,8 +1568,8 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <section class="screen on" id="home">
   <div class="bar homebar">
     <svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
-    <span class="wordmark">CALENDAR</span>
-    <span class="season" id="seasonLabel"></span>
+    <div class="hcol"><span class="wordmark">Calendar</span><span class="season" id="seasonLabel"></span></div>
+    <button type="button" class="av mebtn" aria-label="Profile and settings"></button>
   </div>
   <nav class="vtop" aria-label="Sections"><button type="button" data-tab="vhome">Home</button><button type="button" data-tab="home" aria-current="page">Events</button><button type="button" data-tab="runners">Runners</button><button type="button" data-tab="season">Season</button></nav>
   <div class="scroll pad" id="homeBody"></div>
@@ -1745,9 +1770,9 @@ body.look .vtop button[data-tab=vhome]{display:none}
 
 <!-- SETTINGS -->
 <section class="screen" id="settings">
-  <div class="bar nav"><button class="linkbtn back" id="setBack"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Home</span></button><h1 class="navmid nt">Settings</h1><span aria-hidden="true"></span></div>
+  <div class="bar nav"><button class="linkbtn back" id="setBack"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Home</span></button><h1 class="navmid nt">Profile &amp; settings</h1><span aria-hidden="true"></span></div>
   <div class="scroll pad">
-    <button class="srow" id="setAccount"><span class="sn">Account</span><span class="ss" id="subAccount"></span><span class="chev">&#8250;</span></button>
+    <button class="srow prow" id="setAccount"><span class="av" id="meBig" aria-hidden="true"></span><span class="pwho"><span class="sn" id="meName"></span><span class="ss" id="subAccount"></span></span><span class="pedit" id="meEdit">Edit</span></button>
     <button class="srow" id="setResults"><span class="sn">Results display</span><span class="ss"></span><span class="chev">&#8250;</span></button>
     <button class="srow" id="setEnd"><span class="sn">End of season</span><span class="ss" id="subEnd"></span><span class="chev">&#8250;</span></button>
     <button class="srow" id="setBackup"><span class="sn">Backup and restore</span><span class="ss" id="subBackup"></span><span class="chev">&#8250;</span></button>
@@ -1760,6 +1785,7 @@ body.look .vtop button[data-tab=vhome]{display:none}
       <div id="hiddenList"></div>
       <div class="hint" id="hiddenMsg"></div>
     </div>
+    <button type="button" class="pout" id="setSignOut" hidden>Sign out</button>
   </div>
   <nav class="tabbar" aria-label="Sections">
     <button type="button" data-tab="hub" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg><span>Home</span></button>
@@ -1785,7 +1811,7 @@ body.look .vtop button[data-tab=vhome]{display:none}
     <div class="btnrow" style="margin-top:14px"><button type="button" id="acctBtn">Sign in</button></div>
     <div class="field" id="acctNameField" style="margin-top:26px;display:none">
       <label for="acctName">Your name</label>
-      <input type="text" id="acctName" maxlength="40" autocomplete="name" placeholder="How Home greets you">
+      <input type="text" id="acctName" maxlength="40" autocomplete="name" placeholder="First and last name">
       <div class="btnrow" style="margin-top:10px"><button type="button" id="acctNameSave">Save name</button></div>
       <div class="hint" id="acctNameMsg"></div>
     </div>
@@ -2121,7 +2147,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.75';
+var BUILD='v5.76';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -6514,7 +6540,7 @@ function renderAccount(){
   }
 }
 function renderSettings(){
-  $('subAccount').textContent = signedIn() ? (authEmail() || 'Helper') : 'Not signed in';
+  renderWho();
   var g=parseList(txt(RKEY_G),'F').length, b=parseList(txt(RKEY_B),'M').length;
   $('subRoster').textContent = (g+b) ? (g+b)+' runners' : 'Not loaded';
   var st=seasonStats();
@@ -10561,7 +10587,7 @@ function renderHubOther(b,mode){
   var hi=document.createElement('h1'); hi.className='hubhi';
   if(mode==='noteam'){
     $('hubTeam').textContent='The Chute';
-    hi.textContent='Welcome'+(myName() ? ', '+myName() : ''); b.appendChild(hi);
+    hi.textContent='Welcome'+(myName() ? ', '+greetName(myName()) : ''); b.appendChild(hi);
     b.appendChild(hubCard('','NOT ON A TEAM YET','Ask your head coach to add you.',
       authEmail() ? 'You’re signed in as '+authEmail()+'.' : '', 'Have a helper code?', function(){ openHelp(''); }));
     return;
@@ -10813,13 +10839,13 @@ var CV_SVG='<svg class="cv" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 
    bar sits on those four screens and nowhere else. Results and the event form
    go back to the tab they were opened from. */
 function fillYears(){
-  var y=seasonYear(), l=document.querySelectorAll('.homebar .season,.hubright .season'), pick=canPickSeason();
+  fillMe();
+  var y=seasonYear(), l=document.querySelectorAll('.homebar .season,.hubbar .season'), pick=canPickSeason();
   for(var i=0;i<l.length;i++){
     l[i].textContent=y;
     l[i].classList.toggle('pick',pick);   /* 5.74: a coach can change season */
     if(pick){ l[i].setAttribute('role','button'); l[i].setAttribute('aria-label','Season '+y+'. Change season'); }
     else { l[i].removeAttribute('role'); l[i].removeAttribute('aria-label'); }
-    if(l[i].id==='hubYear') l[i].hidden=!pick;   /* 5.75: Home shows it only as a button */
   }
 }
 /* 5.05: the parent's tabs along the top. Four places, nothing else. */
@@ -10874,9 +10900,58 @@ function pullHub(){
     if(rs[0] && rs[0].ok && Array.isArray(rs[0].data) && rs[0].data[0] && rs[0].data[0].name) h.team=rs[0].data[0].name;
     /* A database without 0046 answers with an error: keep what we have. */
     if(rs[1] && rs[1].ok && Array.isArray(rs[1].data)){ h.uid=me; h.name=rs[1].data[0] ? rs[1].data[0].display_name : ''; }
-    if(JSON.stringify(h)!==was){ hubKeep(h); markHelper(); if(onScreen('hub')) renderHub(); if(onScreen('home')) renderHome(); }
+    if(JSON.stringify(h)!==was){ hubKeep(h); markHelper(); fillYears(); if(onScreen('hub')) renderHub(); if(onScreen('home')) renderHome(); if(onScreen('settings')) renderSettings(); }
     return true;
   }, function(){ return false; });
+}
+/* ---------- 5.76: you, top right on every tab ----------
+   Initials from the saved name, a person until there is one. It opens Profile
+   & settings, and Back goes to the tab it was opened from. */
+var setFrom='hub';
+function isTitle(w){ return /^(coach|mr\.?|mrs\.?|ms\.?|dr\.?)$/i.test(w); }
+function nameWords(n){ return String(n||'').trim().split(/\s+/).filter(Boolean); }
+/* a first and last name is greeted by the first; "Coach Lastname" stays whole */
+function greetName(n){ var w=nameWords(n); return (w.length>1 && !isTitle(w[0])) ? w[0] : w.join(' '); }
+function initialsOf(n){
+  var w=nameWords(n);
+  if(w.length>1 && isTitle(w[0])) w=w.slice(1);
+  while(w.length>1 && /^(jr|sr|ii|iii|iv)\.?$/i.test(w[w.length-1])) w=w.slice(0,-1);
+  if(!w.length) return '';
+  return (w[0].charAt(0)+(w.length>1 ? w[w.length-1].charAt(0) : '')).toUpperCase();
+}
+function personSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.6 4.2-5 7.5-5s6 1.4 7.5 5"/></svg>'; }
+function fillMe(){
+  var ini='', l=document.querySelectorAll('.av');
+  try{ ini=initialsOf(myName()); }catch(e){}
+  for(var i=0;i<l.length;i++){
+    if(ini){ if(l[i].textContent!==ini) l[i].textContent=ini; }
+    else if(!l[i].querySelector('svg')) l[i].innerHTML=personSvg();
+    l[i].classList.toggle('blank',!ini);
+  }
+}
+function openProfile(){
+  /* looking back is read only: your profile is in this season's app */
+  if(LOOK){ location.assign(location.pathname+'#profile'); return; }
+  var on=document.querySelector('.screen.on'), from=on ? on.id : 'hub';
+  if(['hub','home','runners','season'].indexOf(from)<0) from='hub';
+  setFrom=from;
+  var b=$('setBack'), to=NAV_NAMES[from]||'Back';
+  b.querySelector('.bl').textContent=to;
+  b.setAttribute('aria-label', from==='hub' ? 'Home' : 'Back to '+to);
+  [].forEach.call(document.querySelectorAll('#settings .tabbar button'),function(t){
+    if(t.getAttribute('data-tab')===from) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+  });
+  show('settings');
+}
+/* the top of Profile & settings */
+function renderWho(){
+  var inn=signedIn(), name=myName(), md=inn ? hubMode() : '';
+  $('meName').textContent = !inn ? 'Not signed in' : (name || 'Add your name');
+  $('subAccount').textContent = !inn ? 'Sign in to share with your team'
+    : (md==='noteam' ? 'Not on a team yet' : (IS_HEAD ? 'Admin' : 'Coach')+' \u00b7 '+hubTeamName());
+  $('meEdit').textContent = inn ? 'Edit' : 'Sign in';
+  $('setSignOut').hidden = !inn;
+  fillMe();
 }
 function nameMsg(m,bad){ var e=$('acctNameMsg'); if(!e) return; e.textContent=m; e.style.color=bad?'var(--danger)':''; }
 function saveName(v){
@@ -10892,16 +10967,20 @@ function saveName(v){
     });
   }).then(function(r){
     if(r && r.ok){
-      var h=hubInfo(); h.uid=me; h.name=v; hubKeep(h);
-      nameMsg(v ? 'Saved. Home says Welcome back, '+v+'.' : 'Cleared. Home says Welcome back.',false);
+      var h=hubInfo(); h.uid=me; h.name=v; hubKeep(h); fillMe();
+      nameMsg(v ? 'Saved. Home says Welcome back, '+greetName(v)+'.' : 'Cleared. Home says Welcome back.',false);
       return;
     }
     nameMsg(schemaMiss(r) ? 'Not saved: the database needs an update.' : (r && r.offline ? 'No signal, so nothing changed. Try again.' : 'Could not save. Try again.'),true);
   });
 }
 $('acctNameSave').addEventListener('click',function(){ saveName(String($('acctName').value||'').trim().slice(0,40)); });
-$('hubSet').addEventListener('click',function(){ show('settings'); });
-$('setBack').addEventListener('click',function(){ show('hub'); });
+$('hubSet').addEventListener('click',openProfile);
+[].forEach.call(document.querySelectorAll('.homebar .mebtn'),function(b){ b.addEventListener('click',openProfile); });
+$('setBack').addEventListener('click',function(){ show(setFrom); });
+$('setSignOut').addEventListener('click',function(){
+  armTwoTap(this,'Tap again to sign out',function(){ signOut(); markHelper(); renderSettings(); fillYears(); });
+});
 function hubOpen(m){ openMeet=m.id; openByHand=true; revealOpen=true; show('home'); }
 function hubDays(iso){
   var a=new Date(todayStr()+'T12:00:00'), b=new Date(iso+'T12:00:00');
@@ -10978,7 +11057,7 @@ function renderHubIn(){
   var mode=hubMode(); markHelper();
   fillYears();   /* the team may only just be known */
   if(mode){ renderHubOther(b,mode); return; }
-  var today=todayStr(), ms=meetsSorted().filter(function(m){ return !m.test; }), name=myName();
+  var today=todayStr(), ms=meetsSorted().filter(function(m){ return !m.test; }), name=greetName(myName());
   var now=ms.filter(function(m){ return m.date===today && (liveNow(m) || !meetFinished(m)); });
   now.sort(function(a,c){ return (liveNow(c)?1:0)-(liveNow(a)?1:0); });
   var next=ms.filter(function(m){ return m.date>today; })[0]||null;
@@ -13377,15 +13456,21 @@ $('suFile').addEventListener('change',function(){
 $('seClose').addEventListener('click',closeSeasons);
 $('seasons').addEventListener('click',function(e){ if(e.target===this) closeSeasons(); });
 document.addEventListener('click',function(e){
-  var t=e.target && e.target.closest && e.target.closest('.homebar .season.pick,.hubright .season.pick');
-  if(t) openSeasons();
+  var t=e.target && e.target.closest && e.target.closest('.hcol');
+  if(t && t.querySelector('.season.pick')) openSeasons();
 });
 
+if(!VIEW || LOOK) document.body.classList.add('mine');
 if(LOOK) lookBoot();
 else if(VIEW) viewerBoot();
 /* 5.38: the start's open, a moment after boot so it never sits in front of
    anything the start needs. */
 else setTimeout(function(){ aCount('open'); },AOPEN_WAIT);
+/* 5.76: arriving from a look back by way of the initials */
+if(!VIEW && location.hash==='#profile'){
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  openProfile();
+}
 })();
 </script>
 </body>
