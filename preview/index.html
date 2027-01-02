@@ -1386,8 +1386,14 @@ html,body{background:#050C1C}
 .dwsmall{flex:0 0 auto;font-size:13px;color:var(--ink-soft);padding:8px 4px 0;margin:0}
 
 /* ---------- 5.74: seasons ---------- */
-.homebar .season.pick{cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:9px 12px;color:var(--ink);font-weight:600}
-.homebar .season.pick::after{content:'\25BE';margin-left:4px;letter-spacing:0}
+.homebar .season.pick,.hubright .season.pick{cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:9px 12px;color:var(--ink);font-weight:600}
+.hubright{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+/* 5.75: room for the year on Home. A long team name takes a second line rather than being cut */
+.hubbar .hubright .season.pick{padding:9px 8px;font-size:13px;letter-spacing:.02em}
+.hubbar .hubbrand{gap:8px}
+.hubbar .hubteam{font-size:21px;letter-spacing:.01em;line-height:1.1;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-width:340px){.hubbar .mark{height:20px}.hubbar .hubteam{font-size:16px}.hubbar .hubbrand{gap:6px}}
+.homebar .season.pick::after,.hubright .season.pick::after{content:'\25BE';margin-left:4px;letter-spacing:0}
 .seopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;color:var(--ink)}
 .seopt b{display:block;font-size:21px}.seopt span span{display:block;font-size:14px;color:var(--ink-soft)}
 .seopt i{font-style:normal;color:var(--tape);font-size:18px}.seopt.on{border-color:var(--tape)}
@@ -1522,7 +1528,7 @@ body.look .vtop button[data-tab=vhome]{display:none}
 <section class="screen" id="hub">
   <div class="bar hubbar">
     <div class="hubbrand"><svg class="mark" viewBox="0 0 188 72" aria-hidden="true"><path d="M5 5Q20.5 21.0 36 27" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,15.0 19.8,15.0 15.8,26.0" fill="#C8102E"/><polygon points="24.1,22.9 30.6,22.9 27.3,31.9" fill="#FFFFFF"/><path d="M5 0.5V13.5M36 24.5V31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M5 67Q20.5 61.0 36 45" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><polygon points="11.9,61.6 19.8,61.6 15.8,72.6" fill="#C8102E"/><polygon points="24.1,53.2 30.6,53.2 27.3,62.2" fill="#FFFFFF"/><path d="M5 62.5V75.5M36 42.5V49.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M36 27H53M36 45H53" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><path d="M26 36H162" fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round"/><polygon points="160,24 184,36 160,48" fill="#C8102E"/><path d="M42 4H60L98 68H80Z M80 4H98L60 68H42Z M146 6.3A32 32 0 1 0 146 65.7L146 48.04A17 17 0 1 1 146 23.96Z" fill="#FFFFFF" stroke="#0C2340" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg><span class="hubteam" id="hubTeam">Peachtree MS</span></div>
-    <button type="button" class="linkbtn icon" id="hubSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.4"/><line x1="4" y1="12.5" x2="20" y2="12.5"/><circle cx="9" cy="12.5" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="16" cy="18" r="2.4"/></svg></button>
+    <div class="hubright"><span class="season" id="hubYear" hidden></span><button type="button" class="linkbtn icon" id="hubSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.4"/><line x1="4" y1="12.5" x2="20" y2="12.5"/><circle cx="9" cy="12.5" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="16" cy="18" r="2.4"/></svg></button></div>
   </div>
   <div class="scroll pad" id="hubBody"></div>
   <nav class="tabbar" aria-label="Sections">
@@ -2115,7 +2121,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.74';
+var BUILD='v5.75';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -10807,12 +10813,13 @@ var CV_SVG='<svg class="cv" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 
    bar sits on those four screens and nowhere else. Results and the event form
    go back to the tab they were opened from. */
 function fillYears(){
-  var y=seasonYear(), l=document.querySelectorAll('.homebar .season'), pick=canPickSeason();
+  var y=seasonYear(), l=document.querySelectorAll('.homebar .season,.hubright .season'), pick=canPickSeason();
   for(var i=0;i<l.length;i++){
     l[i].textContent=y;
     l[i].classList.toggle('pick',pick);   /* 5.74: a coach can change season */
     if(pick){ l[i].setAttribute('role','button'); l[i].setAttribute('aria-label','Season '+y+'. Change season'); }
     else { l[i].removeAttribute('role'); l[i].removeAttribute('aria-label'); }
+    if(l[i].id==='hubYear') l[i].hidden=!pick;   /* 5.75: Home shows it only as a button */
   }
 }
 /* 5.05: the parent's tabs along the top. Four places, nothing else. */
@@ -10969,6 +10976,7 @@ function renderHubIn(){
   b.innerHTML='';
   var ub=updateBanner(); if(ub) b.appendChild(ub);
   var mode=hubMode(); markHelper();
+  fillYears();   /* the team may only just be known */
   if(mode){ renderHubOther(b,mode); return; }
   var today=todayStr(), ms=meetsSorted().filter(function(m){ return !m.test; }), name=myName();
   var now=ms.filter(function(m){ return m.date===today && (liveNow(m) || !meetFinished(m)); });
@@ -13369,7 +13377,7 @@ $('suFile').addEventListener('change',function(){
 $('seClose').addEventListener('click',closeSeasons);
 $('seasons').addEventListener('click',function(e){ if(e.target===this) closeSeasons(); });
 document.addEventListener('click',function(e){
-  var t=e.target && e.target.closest && e.target.closest('.homebar .season.pick');
+  var t=e.target && e.target.closest && e.target.closest('.homebar .season.pick,.hubright .season.pick');
   if(t) openSeasons();
 });
 
