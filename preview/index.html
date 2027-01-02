@@ -1804,9 +1804,9 @@ body.look .vtop button[data-tab=vhome]{display:none}
 
 <!-- ACCOUNT -->
 <section class="screen" id="account">
-  <div class="bar nav"><button class="linkbtn back" id="acctDone"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Settings</span><span class="bh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h4v-5.5h3V20h4V9.5"/></svg></span></button><h1 class="navmid nt">Account</h1><span aria-hidden="true"></span></div>
+  <div class="bar nav"><button class="linkbtn back" id="acctDone"><span class="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></span><span class="bl">Settings</span><span class="bh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h4v-5.5h3V20h4V9.5"/></svg></span></button><h1 class="navmid nt" id="acctTitle">Account</h1><span aria-hidden="true"></span></div>
   <div class="scroll pad">
-    <p class="lede">Sign in with the email your team added. That loads the roster and season, and shares what you time with the other phones. If you lose signal at a meet, timing keeps working and results send once you&rsquo;re back.</p>
+    <p class="lede" id="acctLede">Sign in with the email your team added. That loads the roster and season, and shares what you time with the other phones. If you lose signal at a meet, timing keeps working and results send once you&rsquo;re back.</p>
     <div class="acct" id="acctState"></div>
     <div class="btnrow" style="margin-top:14px"><button type="button" id="acctBtn">Sign in</button></div>
     <div class="field" id="acctNameField" style="margin-top:26px;display:none">
@@ -2147,7 +2147,7 @@ var localStorage=VIEW ? (function(){
     get length(){ return Object.keys(d).length; }};
 })() : window.localStorage;
 
-var BUILD='v5.76';
+var BUILD='v5.77';
 var KEY='chute.v1';
 var SKEY='chute.season.v1';
 
@@ -2459,7 +2459,7 @@ var HOW=[
   'The Chute grew out of my first season as an assistant coach on my daughter\u2019s middle school cross country team. One challenge was obvious right away: tracking individual performance in a meaningful way, without pen, paper, and hours of reconciling handwritten lists.',
   'The Chute puts timing and naming on your phone. One coach can run an event alone, or several can split the job. Every event ends with a clean performance report, and the season ends with a record worth keeping.']},
  {t:'Home', p:[
-  '<b>Home</b> greets you and shows the one thing that matters right now: today\u2019s event on race day, in red; the next event between meets; how the season went once it\u2019s over. Tap the card to go there. Under it, the latest result. Your name for the greeting is in <b>Settings &gt; Account</b>.']},
+  '<b>Home</b> greets you and shows the one thing that matters right now: today\u2019s event on race day, in red; the next event between meets; how the season went once it\u2019s over. Tap the card to go there. Under it, the latest result. To change your name, tap your initials, then Edit.']},
  {t:'Events', p:[
   'Everything starts with an event, added with the + in the middle of the bar at the bottom. Tap it and pick <b>New meet</b> or <b>New time trial</b>; the kind is chosen once, when the event is created.',
   '<b>A meet</b> holds a girls race and a boys race, each with its own clock and its own results, and is scored.',
@@ -2531,7 +2531,8 @@ var HOW=[
   'Distances never mix: an 800 only competes with other 800s, and a track mile isn\u2019t a 1600. Time trials count; test events never do. Only results saved to the database count, so every phone shows the same records.',
   'Records show on results as <b>PR \u22120:07.0</b>, the time taken off, and as (PR) in Share Text. They can be turned off in <b>Settings &gt; Results display</b>. The CSV always includes them.']},
  {t:'Season and Runners', p:[
-  'The bar along the bottom has <b>Home</b>, <b>Calendar</b>, <b>Runners</b> and <b>Season</b>, with + in the middle for a new event. <b>Settings</b> is the sliders button at the top right of Home. The bar isn\u2019t there while you time, name or take splits, so a thumb can\u2019t leave a race by accident.',
+  'The bar along the bottom has <b>Home</b>, <b>Calendar</b>, <b>Runners</b> and <b>Season</b>, with + in the middle for a new event. Your initials, top right, open <b>Profile &amp; settings</b>. The bar isn\u2019t there while you time, name or take splits, so a thumb can\u2019t leave a race by accident.',
+  'Tap the season under the title to look back at an old one. A team admin can also set up next season there.',
   '<b>Season</b> is how the season is going, for the girls or the boys. Across the top, the meets we\u2019ve been scored in, our best finish, and our record against other schools. <b>Charts</b> swipe left and right: our top 7\u2019s race times, the same as pace per mile so different distances compare, their place on the team race by race (leaving out a race most of the top 7 sat out), how many of ours set a PR at each race, who\u2019s improved most this season, and our team score at each meet. An event with <b>Show on Season charts</b> off shows on none of them. <b>Head to head</b> lists every school we\u2019ve raced once their places are in <b>Meet scores</b>. Under that, the meets themselves; tap one for its Results.',
   '<b>Runners</b> ranks the team by season best at 2 miles, with how many races each has run. Like records, it counts real events the database has, hidden events included.',
   'Tap a runner for their season: their best at each distance, how much they\u2019ve dropped at 2 miles, and every race with their place on the team, overall, and each mile where a splitter was out.',
@@ -6529,6 +6530,12 @@ function mergeImport(d){
 }
 
 function renderAccount(){
+  /* 5.77: from your profile this is only your email and name; Sign out is on
+     Profile & settings. A helper has no profile screen, so keeps it here. */
+  var mine=signedIn() && !AUTH.anon && !helperNow();
+  $('acctTitle').textContent = mine ? 'Edit profile' : 'Account';
+  $('acctLede').style.display = mine ? 'none' : '';
+  $('acctBtn').parentNode.style.display = mine ? 'none' : '';
   $('acctNameField').style.display = signedIn() ? '' : 'none';
   if(signedIn()){ $('acctName').value=myName(); nameMsg('',false); }
   if(signedIn()){
